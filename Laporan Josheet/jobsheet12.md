@@ -50,7 +50,7 @@ Silakan pilih menu yang Anda inginkan.
 
 **Screenshot (Output Percobaan 1):**
 
-![Output Percobaan 1](img/p1-output.png)
+![Output Percobaan 1](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/p1-output.png)
 
 ### Jawaban Pertanyaan
 
@@ -159,23 +159,10 @@ public class Kafe27 {
 
 ### Contoh Output (`Menu("Andi", true)`)
 
-```
-Selamat datang, Andi!
-Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-===== MENU RESTO KAFE =====
-1. Kopi Hitam - Rp 15,000
-2. Cappuccino - Rp 20,000
-3. Latte - Rp 22,000
-4. Teh Tarik - Rp 12,000
-5. Roti Bakar - Rp 10,000
-6. Mie Goreng - Rp 18,000
-===========================
-Silakan pilih menu yang Anda inginkan.
-```
 
 **Screenshot (Output Percobaan 2):**
 
-![Output Percobaan 2](img/p2-output.png)
+![Output Percobaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/p2-output.png)
 
 ### Jawaban Pertanyaan
 
@@ -383,7 +370,7 @@ Total harga untuk pesanan Anda: Rp60000
 
 **Screenshot (Output Percobaan 3):**
 
-![Output Percobaan 3](img/p3-output.png)
+![Output Percobaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/p3-output.png)
 
 Pengecekan: Cappuccino Rp20.000 x 3 = Rp60.000 (sesuai).
 
@@ -424,7 +411,7 @@ Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index -1 ou
 
 **Screenshot (Error P3 Pertanyaan 3):**
 
-![Error P3 Pertanyaan 3](img/p3-q3-error-index.png)
+![Error P3 Pertanyaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/p3-q3-error-index.png)
 
 Penyebab: array `hargaItems` hanya punya 6 elemen dengan indeks 0-5. Menu 7 diakses sebagai `hargaItems[6]` dan menu 0 sebagai `hargaItems[-1]`, keduanya di luar batas array.
 
@@ -565,23 +552,9 @@ public class PengunjungCafe27 {
 
 ### Contoh Output
 
-```
-Daftar Nama Pengunjung:
-- Ali
-- Budi
-- Citra
-Daftar Nama Pengunjung:
-- Andi
-Daftar Nama Pengunjung:
-- Doni
-- Eti
-- Fahmi
-- Galih
-```
-
 **Screenshot (Output Percobaan 4):**
 
-![Output Percobaan 4](img/p4-output.png)
+![Output Percobaan 4](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/p4-output.png)
 
 Perbedaan output: jumlah baris nama mengikuti banyaknya argumen yang dikirim (3, 1, dan 4 nama), padahal fungsinya sama.
 
@@ -788,7 +761,7 @@ Volume Balok adalah 60
 
 **Screenshot (Output Percobaan 5):**
 
-![Output Percobaan 5](img/p5-output.png)
+![Output Percobaan 5](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/p5-output.png)
 
 Validasi manual: luas = 4 x 3 = 12 dan volume = 4 x 3 x 5 = 60 (sesuai).
 
@@ -1035,7 +1008,7 @@ Program selesai.
 
 **Screenshot (Output Tugas 1):**
 
-![Output Tugas 1](img/t1-output.png)
+![Output Tugas 1](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/t1-output.png)
 
 Pengecekan: volume tabung = 3,14159 x 7 x 7 x 10 = 1539,38, dan volume kerucut = 1539,38 / 3 = 513,13.
 
@@ -1143,7 +1116,7 @@ Setoran terbanyak: nasabah ke-3 (indeks 2) = 20.25 kg
 
 **Screenshot (Output Tugas 2):**
 
-![Output Tugas 2](img/t2-output.png)
+![Output Tugas 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/t2-output.png)
 
 Pengecekan: total = 12,5 + 8 + 20,25 = 40,75 kg. Saldo nasabah ke-3 = 20,25 x 3.000 = Rp60.750. Setoran terbesar ada di indeks 2.
 
@@ -1303,7 +1276,7 @@ Total pendapatan : Rp2368000
 
 **Screenshot (Output Tugas 3a):**
 
-![Output Tugas 3a](img/t3a-output.png)
+![Output Tugas 3a](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/t3a-output.png)
 
 Pengecekan: total Cuci Setrika = 20+18+22+15+30+35 = 140 kg (tertinggi). Total hari Sabtu = 25+35+12+10 = 82 kg (tersibuk). Pendapatan Cuci Setrika = 140 x 8.000 = Rp1120000.
 
@@ -1393,7 +1366,7 @@ Total pendapatan : Rp540000
 
 **Screenshot (Output Tugas 3b):**
 
-![Output Tugas 3b](img/t3b-output.png)
+![Output Tugas 3b](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/374785ab250c8f16b31ef313cd4b191fc5873ddd/screenshot/Jobsheet%2012/t3b-output.png)
 
 Pengecekan: Cuci Kering = 10+20+30 = 60 kg x 6.000 = Rp360000. Express = 5+5+5 = 15 kg x 12.000 = Rp180000. Hari ke-3 paling sibuk (30 + 5 = 35 kg).
 

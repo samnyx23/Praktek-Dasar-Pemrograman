@@ -45,7 +45,7 @@ public class Percobaan1 {
 
 **Screenshot:**
 
-![Screenshot output Percobaan 1](screenshot/percobaan1.png)
+![Screenshot output Percobaan 1](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan1.png)
 
 ### Pertanyaan
 
@@ -102,7 +102,7 @@ Iteratif : 120
 
 **Screenshot:**
 
-![Screenshot Percobaan 1 pertanyaan 2](screenshot/percobaan1_pertanyaan2.png)
+![Screenshot Percobaan 1 pertanyaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan1_perbaikan.png)
 
 | n | `faktorialRekursif(n)` | `faktorialIteratif(n)` |
 |---|---|---|
@@ -152,7 +152,7 @@ Contoh output:
 
 **Screenshot:**
 
-![Screenshot Percobaan 1 pertanyaan 3](screenshot/percobaan1_pertanyaan3.png)
+![Screenshot Percobaan 1 pertanyaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan1_pertanyaan2.png)
 
 Hasil program (24) sesuai dengan hasil trace.
 
@@ -182,7 +182,7 @@ Exception in thread "main" java.lang.StackOverflowError
 
 **Screenshot (error):**
 
-![Screenshot Percobaan 1 StackOverflowError](screenshot/percobaan1_stackoverflow.png)
+![Screenshot Percobaan 1 StackOverflowError](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan1_stackoverflow.png)
 
 **Penyebab:** dengan `n + 1`, nilai `n` justru bertambah (5 → 6 → 7 → 8 → ...) sehingga **tidak pernah mencapai base case `n == 0`**. Fungsi terus memanggil dirinya tanpa henti, dan setiap pemanggilan menambah satu frame ke *call stack*. Ketika memori stack habis, Java melempar `StackOverflowError`.
 
@@ -203,10 +203,6 @@ Contoh output setelah diperbaiki:
 ```
 120
 ```
-
-**Screenshot (setelah diperbaiki):**
-
-![Screenshot Percobaan 1 setelah diperbaiki](screenshot/percobaan1_perbaikan.png)
 
 ---
 
@@ -250,7 +246,7 @@ Pangkat: 5
 
 **Screenshot:**
 
-![Screenshot output Percobaan 2](screenshot/percobaan2.png)
+![Screenshot output Percobaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan2.png)
 
 ### Pertanyaan
 
@@ -301,7 +297,7 @@ Pangkat: 5
 
 **Screenshot:**
 
-![Screenshot Percobaan 2 pertanyaan 2](screenshot/percobaan2_pertanyaan2.png)
+![Screenshot Percobaan 2 pertanyaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan2_pertanyaan2.png)
 
 **Penjelasan:**
 - `hitungPangkat(5,0)`: `y == 0` sehingga base case langsung terpenuhi dan mengembalikan 1 (5⁰ = 1).
@@ -330,7 +326,7 @@ Pangkat: 5
 
 **Screenshot:**
 
-![Screenshot Percobaan 2 pertanyaan 3](screenshot/percobaan2_pertanyaan3.png)
+![Screenshot Percobaan 2 pertanyaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan2_pertanyaan3.png)
 
 **4. Buatlah fungsi `hitungPangkatIteratif()` sebagai pembanding. Uji kedua fungsi menggunakan input yang sama dan bandingkan hasilnya.**
 
@@ -362,7 +358,7 @@ Iteratif : 32
 
 **Screenshot:**
 
-![Screenshot Percobaan 2 pertanyaan 4](screenshot/percobaan2_pertanyaan4.png)
+![Screenshot Percobaan 2 pertanyaan 4](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan2_pertanyaan4.png)
 
 **Perbandingan:** kedua fungsi selalu menghasilkan nilai yang sama. Versi rekursif memanggil dirinya sendiri sampai `y == 0`, sedangkan versi iteratif memakai perulangan `for` dengan variabel `hasil` yang dikalikan `x` sebanyak `y` kali.
 
@@ -410,7 +406,7 @@ Jumlah saldo setelah 3 tahun : 136763,10
 
 **Screenshot:**
 
-![Screenshot output Percobaan 3](screenshot/percobaan3.png)
+![Screenshot output Percobaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan3.png)
 
 ### Pertanyaan
 
@@ -462,7 +458,7 @@ Jumlah saldo setelah 3 tahun : 136763,10
 
 **Screenshot:**
 
-![Screenshot Percobaan 3 pertanyaan 2](screenshot/percobaan3_pertanyaan2.png)
+![Screenshot Percobaan 3 pertanyaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan3_pertanyaan2.png)
 
 Hasil program sama dengan hasil trace, yaitu **136.763,10**.
 
@@ -486,7 +482,7 @@ Jumlah saldo setelah 1 tahun : 111000,00
 
 **Screenshot:**
 
-![Screenshot Percobaan 3 pertanyaan 3](screenshot/percobaan3_pertanyaan3.png)
+![Screenshot Percobaan 3 pertanyaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan3_pertanyaan3.png)
 
 Hasil program sesuai dengan prediksi.
 
@@ -539,7 +535,7 @@ Jumlah saldo setelah 3 tahun : Rp133100,00
 
 **Screenshot:**
 
-![Screenshot Percobaan 3 pertanyaan 4](screenshot/percobaan3_pertanyaan4.png)
+![Screenshot Percobaan 3 pertanyaan 4](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan3_pertanyaan4.png)
 
 | Saldo awal | Laba | Lama | Saldo akhir | Keuntungan |
 |---|---|---|---|---|
@@ -633,7 +629,7 @@ Iteratif:
 
 **Screenshot:**
 
-![Screenshot output Tugas 1](screenshot/tugas1.png)
+![Screenshot output Tugas 1](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/tugas1.png)
 
 **Perbandingan:** hasil fungsi rekursif dan iteratif sama. Hasilnya juga sesuai rumus jumlah N bilangan ganjil pertama, yaitu N² (5² = 25).
 
@@ -694,7 +690,7 @@ Harga akhir: Rp72900,00
 
 **Screenshot:**
 
-![Screenshot output Tugas 2](screenshot/tugas2.png)
+![Screenshot output Tugas 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/tugas2.png)
 
 **Cara kerja:** fungsi memanggil dirinya dengan `tahap - 1` sampai `tahap == 0` (base case, harga belum didiskon). Setelah itu, saat hasil dikembalikan (fase substitusi), harga dikalikan 0,9 dan dicetak sehingga urutan cetak otomatis dari tahap 1 sampai tahap terakhir.
 

@@ -79,7 +79,7 @@ public class Internet27 {
 
 **Kasus 1 (contoh pada soal)**
 
-![Output Percobaan](img/p1-output.png)
+![Output Percobaan]()
 
 ```
 Uji ke-1 (Mbps): 25
@@ -95,7 +95,7 @@ Status           : LAYAK
 
 **Kasus 2 (semua uji gagal)**
 
-![Output Percobaan](img/p1-output.png)
+![Output Percobaan]()
 
 ```
 Uji ke-1 (Mbps): 0
