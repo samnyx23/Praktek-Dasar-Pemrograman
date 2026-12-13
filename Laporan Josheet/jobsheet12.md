@@ -36,17 +36,6 @@ public class Kafe27 {
 
 ### Contoh Output
 
-```
-===== MENU RESTO KAFE =====
-1. Kopi Hitam - Rp 15,000
-2. Cappuccino - Rp 20,000
-3. Latte - Rp 22,000
-4. Teh Tarik - Rp 12,000
-5. Roti Bakar - Rp 10,000
-6. Mie Goreng - Rp 18,000
-===========================
-Silakan pilih menu yang Anda inginkan.
-```
 
 **Screenshot (Output Percobaan 1):**
 
@@ -350,23 +339,6 @@ public class Kafe27 {
 
 ### Contoh Output
 
-```
-Selamat datang, Andi!
-Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-===== MENU RESTO KAFE =====
-1. Kopi Hitam - Rp 15,000
-2. Cappuccino - Rp 20,000
-3. Latte - Rp 22,000
-4. Teh Tarik - Rp 12,000
-5. Roti Bakar - Rp 10,000
-6. Mie Goreng - Rp 18,000
-===========================
-Silakan pilih menu yang Anda inginkan.
-
-Masukkan nomor menu yang ingin Anda pesan: 2
-Masukkan jumlah item yang ingin dipesan: 3
-Total harga untuk pesanan Anda: Rp60000
-```
 
 **Screenshot (Output Percobaan 3):**
 
@@ -404,10 +376,6 @@ Kesimpulan aturan `return`:
 
 Error yang muncul:
 
-```
-Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 6 out of bounds for length 6     (menu 7)
-Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 6    (menu 0)
-```
 
 **Screenshot (Error P3 Pertanyaan 3):**
 
@@ -748,16 +716,6 @@ public class HitungBalok27 {
 
 ### Contoh Output (validasi dengan input p = 4, l = 3, t = 5)
 
-```
-Masukkan panjang
-4
-Masukkan lebar
-3
-Masukkan tinggi
-5
-Luas Persegi Panjang adalah 12
-Volume Balok adalah 60
-```
 
 **Screenshot (Output Percobaan 5):**
 
@@ -972,39 +930,7 @@ public class TabungKerucut27 {
 
 Contoh output (memilih menu 2, menu 4, lalu 0, dengan r = 7 dan t = 10):
 
-```
 
-===== MENU BANGUN RUANG =====
-1. Luas Lingkaran
-2. Volume Tabung
-3. Luas Permukaan Tabung
-4. Volume Kerucut
-0. Keluar
-Pilih menu: 2
-Masukkan jari-jari (r): 7
-Masukkan tinggi (t): 10
-Volume tabung = 1539.38
-
-===== MENU BANGUN RUANG =====
-1. Luas Lingkaran
-2. Volume Tabung
-3. Luas Permukaan Tabung
-4. Volume Kerucut
-0. Keluar
-Pilih menu: 4
-Masukkan jari-jari (r): 7
-Masukkan tinggi (t): 10
-Volume kerucut = 513.13
-
-===== MENU BANGUN RUANG =====
-1. Luas Lingkaran
-2. Volume Tabung
-3. Luas Permukaan Tabung
-4. Volume Kerucut
-0. Keluar
-Pilih menu: 0
-Program selesai.
-```
 
 **Screenshot (Output Tugas 1):**
 
@@ -1093,26 +1019,6 @@ public class BankSampah27 {
 
 Contoh output (N = 3, setoran 12,5 kg; 8 kg; 20,25 kg):
 
-```
-Jumlah nasabah (N): 3
-Setoran nasabah ke-1 (kg): 12.5
-Setoran nasabah ke-2 (kg): 8
-Setoran nasabah ke-3 (kg): 20.25
-
---- Data Setoran ---
-Nasabah ke-1 : 12.50 kg
-Nasabah ke-2 : 8.00 kg
-Nasabah ke-3 : 20.25 kg
-
-Total setoran: 40.75 kg
-
---- Saldo Nasabah (Rp3.000 per kg) ---
-Nasabah ke-1 : Rp37500
-Nasabah ke-2 : Rp24000
-Nasabah ke-3 : Rp60750
-
-Setoran terbanyak: nasabah ke-3 (indeks 2) = 20.25 kg
-```
 
 **Screenshot (Output Tugas 2):**
 
@@ -1244,35 +1150,7 @@ public class RekapLaundry27 {
 
 Contoh output (data sesuai tabel pada soal):
 
-```
-Berat Cuci Kering (Senin s/d Sabtu, pisahkan spasi): 12 15 10 18 20 25
-Berat Cuci Setrika (Senin s/d Sabtu, pisahkan spasi): 20 18 22 15 30 35
-Berat Setrika Saja (Senin s/d Sabtu, pisahkan spasi): 8 5 10 7 6 12
-Berat Express (Senin s/d Sabtu, pisahkan spasi): 3 6 2 5 8 10
 
---- Data Cucian (kg) ---
-Layanan       Harga/kg  Senin     Selasa    Rabu      Kamis     Jumat     Sabtu     
-Cuci Kering   6000      12        15        10        18        20        25        
-Cuci Setrika  8000      20        18        22        15        30        35        
-Setrika Saja  5000      8         5         10        7         6         12        
-Express       12000     3         6         2         5         8         10        
-
---- Total per Layanan ---
-Cuci Kering : 100 kg
-Cuci Setrika : 140 kg
-Setrika Saja : 48 kg
-Express : 34 kg
-
-Layanan dengan cucian terbanyak: Cuci Setrika (140 kg)
-Hari tersibuk: Sabtu
-
---- Pendapatan ---
-Cuci Kering : Rp600000
-Cuci Setrika : Rp1120000
-Setrika Saja : Rp240000
-Express : Rp408000
-Total pendapatan : Rp2368000
-```
 
 **Screenshot (Output Tugas 3a):**
 
@@ -1335,34 +1213,6 @@ Bagian yang berubah (fungsi lain sama dengan 3(a)):
 
 Contoh output (2 layanan, 3 hari):
 
-```
-Jumlah layanan : 2
-Jumlah hari    : 3
-Nama layanan ke-1 : Cuci Kering
-Harga per kg Cuci Kering : 6000
-Nama layanan ke-2 : Express
-Harga per kg Express : 12000
-
-Berat Cuci Kering (Hari ke-1 s/d Hari ke-3, pisahkan spasi): 10 20 30
-Berat Express (Hari ke-1 s/d Hari ke-3, pisahkan spasi): 5 5 5
-
---- Data Cucian (kg) ---
-Layanan       Harga/kg  Hari ke-1 Hari ke-2 Hari ke-3 
-Cuci Kering   6000      10        20        30        
-Express       12000     5         5         5         
-
---- Total per Layanan ---
-Cuci Kering : 60 kg
-Express : 15 kg
-
-Layanan dengan cucian terbanyak: Cuci Kering (60 kg)
-Hari tersibuk: Hari ke-3
-
---- Pendapatan ---
-Cuci Kering : Rp360000
-Express : Rp180000
-Total pendapatan : Rp540000
-```
 
 **Screenshot (Output Tugas 3b):**
 

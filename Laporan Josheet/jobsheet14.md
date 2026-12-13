@@ -38,11 +38,6 @@ public class Percobaan1 {
 
 ### Contoh Output
 
-```
-120
-120
-```
-
 **Screenshot:**
 
 ![Screenshot output Percobaan 1](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan1.png)
@@ -86,23 +81,9 @@ public static void main(String[] args) {
 
 Contoh output:
 
-```
-n = 0
-Rekursif : 1
-Iteratif : 1
-
-n = 1
-Rekursif : 1
-Iteratif : 1
-
-n = 5
-Rekursif : 120
-Iteratif : 120
-```
-
 **Screenshot:**
 
-![Screenshot Percobaan 1 pertanyaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan1_perbaikan.png)
+![Screenshot Percobaan 1 pertanyaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/ba6b23246175118a6533b0c45211e2e86e5d4534/screenshot/Jobsheet%2014/percobaan1_pertanyaan2.png)
 
 | n | `faktorialRekursif(n)` | `faktorialIteratif(n)` |
 |---|---|---|
@@ -146,13 +127,9 @@ System.out.println(faktorialRekursif(4));
 
 Contoh output:
 
-```
-24
-```
-
 **Screenshot:**
 
-![Screenshot Percobaan 1 pertanyaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan1_pertanyaan2.png)
+![Screenshot Percobaan 1 pertanyaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/ba6b23246175118a6533b0c45211e2e86e5d4534/screenshot/Jobsheet%2014/percobaan1_pertanyaan3.png)
 
 Hasil program (24) sesuai dengan hasil trace.
 
@@ -171,14 +148,6 @@ static int faktorialRekursif(int n) {
 ```
 
 Contoh output:
-
-```
-Exception in thread "main" java.lang.StackOverflowError
-    at Percobaan1.faktorialRekursif(Percobaan1.java:7)
-    at Percobaan1.faktorialRekursif(Percobaan1.java:7)
-    at Percobaan1.faktorialRekursif(Percobaan1.java:7)
-    ...
-```
 
 **Screenshot (error):**
 
@@ -238,12 +207,6 @@ public class Percobaan2 {
 
 ### Contoh Output
 
-```
-Bilangan yang dihitung: 2
-Pangkat: 5
-32
-```
-
 **Screenshot:**
 
 ![Screenshot output Percobaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan2.png)
@@ -285,16 +248,6 @@ hitungPangkat(2,3) = 2 * hitungPangkat(2,2)
 
 Contoh output (program dijalankan dua kali):
 
-```
-Bilangan yang dihitung: 5
-Pangkat: 0
-1
-
-Bilangan yang dihitung: 0
-Pangkat: 5
-0
-```
-
 **Screenshot:**
 
 ![Screenshot Percobaan 2 pertanyaan 2](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan2_pertanyaan2.png)
@@ -317,12 +270,6 @@ System.out.println("1 = " + hasil);
 ```
 
 Contoh output:
-
-```
-Bilangan yang dihitung: 2
-Pangkat: 5
-2x2x2x2x2x1 = 32
-```
 
 **Screenshot:**
 
@@ -348,13 +295,6 @@ System.out.println("Iteratif : " + hitungPangkatIteratif(bilangan, pangkat));
 ```
 
 Contoh output:
-
-```
-Bilangan yang dihitung: 2
-Pangkat: 5
-Rekursif : 32
-Iteratif : 32
-```
 
 **Screenshot:**
 
@@ -397,12 +337,6 @@ public class Percobaan3 {
 
 
 ### Contoh Output
-
-```
-Jumlah saldo awal : 100000
-Lamanya investasi (tahun) :3
-Jumlah saldo setelah 3 tahun : 136763,10
-```
 
 **Screenshot:**
 
@@ -470,16 +404,6 @@ Hasil program sama dengan hasil trace, yaitu **136.763,10**.
 
 Contoh output (program dijalankan dua kali):
 
-```
-Jumlah saldo awal : 100000
-Lamanya investasi (tahun) :0
-Jumlah saldo setelah 0 tahun : 100000,00
-
-Jumlah saldo awal : 100000
-Lamanya investasi (tahun) :1
-Jumlah saldo setelah 1 tahun : 111000,00
-```
-
 **Screenshot:**
 
 ![Screenshot Percobaan 3 pertanyaan 3](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/percobaan3_pertanyaan3.png)
@@ -521,17 +445,6 @@ public class Percobaan3Modifikasi {
 
 Contoh output (program dijalankan dua kali, laba 5% lalu 10%):
 
-```
-Jumlah saldo awal : 100000
-Persentase laba (%) : 5
-Lamanya investasi (tahun) : 3
-Jumlah saldo setelah 3 tahun : Rp115762,50
-
-Jumlah saldo awal : 100000
-Persentase laba (%) : 10
-Lamanya investasi (tahun) : 3
-Jumlah saldo setelah 3 tahun : Rp133100,00
-```
 
 **Screenshot:**
 
@@ -617,16 +530,6 @@ public class Tugas1 {
 
 #### Contoh Output
 
-```
-Masukkan N: 5
-
-Rekursif:
-1 + 3 + 5 + 7 + 9 = 25
-
-Iteratif:
-1 + 3 + 5 + 7 + 9 = 25
-```
-
 **Screenshot:**
 
 ![Screenshot output Tugas 1](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/772fb8ab399228b886871d367c34137e5b9a5ee3/screenshot/Jobsheet%2014/tugas1.png)
@@ -677,16 +580,6 @@ public class Tugas2 {
 
 #### Contoh Output
 
-```
-Masukkan harga awal: 100000
-Masukkan jumlah tahapan diskon: 3
-
-Harga setelah diskon tahap 1: Rp90000,00
-Harga setelah diskon tahap 2: Rp81000,00
-Harga setelah diskon tahap 3: Rp72900,00
-
-Harga akhir: Rp72900,00
-```
 
 **Screenshot:**
 

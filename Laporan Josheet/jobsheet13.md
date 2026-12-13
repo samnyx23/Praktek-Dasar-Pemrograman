@@ -79,50 +79,23 @@ public class Internet27 {
 
 **Kasus 1 (contoh pada soal)**
 
-![Output Percobaan]()
+![Output Percobaan](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/ba6b23246175118a6533b0c45211e2e86e5d4534/screenshot/Jobsheet%2013/output_tugas1_kasus1.png)
 
 ```
-Uji ke-1 (Mbps): 25
-Uji ke-2 (Mbps): 0
-Uji ke-3 (Mbps): 30
-Uji ke-4 (Mbps): 20
-Uji ke-5 (Mbps): 0
-
-Jumlah uji gagal : 2
-Rata-rata        : 25.0 Mbps
-Status           : LAYAK
 ```
 
 **Kasus 2 (semua uji gagal)**
 
-![Output Percobaan]()
+![Output Percobaan](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/ba6b23246175118a6533b0c45211e2e86e5d4534/screenshot/Jobsheet%2013/output_tugas1_kasus2.png)
 
 ```
-Uji ke-1 (Mbps): 0
-Uji ke-2 (Mbps): 0
-Uji ke-3 (Mbps): 0
-Uji ke-4 (Mbps): 0
-Uji ke-5 (Mbps): 0
-
-Jumlah uji gagal : 5
-Rata-rata        : 0.0 Mbps
-Status           : TIDAK LAYAK
 ```
 
 **Kasus 3 (rata-rata di bawah 20)**
 
-![Output Percobaan](img/p1-output.png)
+![Output Percobaan](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/ba6b23246175118a6533b0c45211e2e86e5d4534/screenshot/Jobsheet%2013/output_tugas1_kasus3.png)
 
 ```
-Uji ke-1 (Mbps): 10
-Uji ke-2 (Mbps): 15
-Uji ke-3 (Mbps): 0
-Uji ke-4 (Mbps): 18
-Uji ke-5 (Mbps): 12
-
-Jumlah uji gagal : 1
-Rata-rata        : 13.75 Mbps
-Status           : TIDAK LAYAK
 ```
 
 ### Penjelasan Singkat
@@ -236,45 +209,10 @@ public class Pegawai_27 {
 
 ### Contoh Output (data contoh pada soal, ditambah satu input tidak valid)
 
-![Output Percobaan](img/p1-output.png)
+![Output Percobaan](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/ba6b23246175118a6533b0c45211e2e86e5d4534/screenshot/Jobsheet%2013/Output_Tugas2_Pegawai.png)
 
 ```
-Jumlah pegawai: 2
 
-Nama pegawai ke-1: Sari
-  Jam kerja hari 1: 8
-  Jam kerja hari 2: 9
-  Jam kerja hari 3: 15
-  Jam tidak valid, ulangi!
-  Jam kerja hari 3: 10
-  Jam kerja hari 4: 8
-  Jam kerja hari 5: 9
-
-Nama pegawai ke-2: Joko
-  Jam kerja hari 1: 7
-  Jam kerja hari 2: 8
-  Jam kerja hari 3: 8
-  Jam kerja hari 4: 6
-  Jam kerja hari 5: 8
-
-===== REKAP PER PEGAWAI =====
-Nama            : Sari
-Total jam kerja : 44
-Jam terbanyak   : 10
-Status          : LEMBUR
-
-Nama            : Joko
-Total jam kerja : 37
-Jam terbanyak   : 8
-Status          : TIDAK LEMBUR
-
-===== TOTAL JAM KERJA PER HARI =====
-Hari 1 : 15
-Hari 2 : 17
-Hari 3 : 18
-Hari 4 : 14
-Hari 5 : 17
-Hari dengan total jam kerja tertinggi: hari 3 (18 jam)
 ```
 
 ### Penjelasan Singkat
@@ -416,49 +354,9 @@ public class NilaiMhs27 {
 
 ### Contoh Output
 
-![Output Percobaan](img/p1-output.png)
+![Output Percobaan](https://github.com/samnyx23/Praktek-Dasar-Pemrograman/blob/ba6b23246175118a6533b0c45211e2e86e5d4534/screenshot/Jobsheet%2013/Output_Tugas3_NilaiMahasiswa.png)
 
 ```
-Nama mahasiswa: Andi
-Nilai Kuis (0-100): 80
-Nilai UTS (0-100): 70
-Nilai UAS (0-100): 75
-Nilai Tugas 1 (0-100): 80
-Nilai Tugas 2 (0-100): 90
-Nilai Tugas 3 (0-100): 70
-Nilai Tugas 4 (0-100): 85
-Nilai Tugas 5 (0-100): 75
---------------------------------
-Nama        : Andi
-Rata Tugas  : 80.0
-Nilai Akhir : 77.0
-Status      : LULUS
---------------------------------
-Tambah mahasiswa? (y/t): y
-
-Nama mahasiswa: Budi
-Nilai Kuis (0-100): 40
-Nilai UTS (0-100): 50
-Nilai UAS (0-100): 45
-Nilai Tugas 1 (0-100): 50
-Nilai Tugas 2 (0-100): 40
-Nilai Tugas 3 (0-100): 120
-Nilai tidak valid, ulangi!
-Nilai Tugas 3 (0-100): 60
-Nilai Tugas 4 (0-100): 30
-Nilai Tugas 5 (0-100): 45
---------------------------------
-Nama        : Budi
-Rata Tugas  : 45.0
-Nilai Akhir : 44.0
-Status      : TIDAK LULUS
---------------------------------
-Tambah mahasiswa? (y/t): t
-
-===== REKAP KELAS =====
-Jumlah mahasiswa : 2
-Jumlah lulus     : 1
-Jumlah tidak lulus: 1
 ```
 
 **Perhitungan manual untuk verifikasi:**
