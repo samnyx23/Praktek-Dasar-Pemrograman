@@ -9,8 +9,8 @@ public class quiz2_opsi_D {
         Scanner sc = new Scanner(System.in);
 
        String nama = "Subhan Akbar Mashuri";
-        int noAbsen = 27;        // GANTI dengan nomor absen Anda
-        int k = noAbsen % 5;    // kode personal
+        int noAbsen = 27;        
+        int k = noAbsen % 5;    
         System.out.println("Nama : " + nama);
         System.out.println("Kode personal K = " + k);
         System.out.print("Jumlah kamar: ");

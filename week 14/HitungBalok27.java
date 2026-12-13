@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class HitungBalok23 {
+public class HitungBalok27 {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int p, l, t, L, vol;

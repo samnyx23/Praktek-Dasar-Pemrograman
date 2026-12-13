@@ -24,7 +24,7 @@ public class quiz2{
             double nilaiKwh =0, totalKwh = 0;
             for (int i = 1; i <= hari; i++ ) {
                 System.out.print("  Hari " + i + " (kWh): ");
-                nilaiKwh = sc.nextInt();
+                nilaiKwh = sc.nextDouble();
                 if (nilaiKwh == -1) {
                     meteranRusak++;
                     break;
@@ -46,7 +46,7 @@ public class quiz2{
                 totalKwhTerringgi = totalKwh;
             }
 
-            if (totalKwh > totalKwhTerringgi) {
+            if (totalKwhTerringgi > kamarPalingBoros) {
                 totalKwhTerringgi = totalKwh;
                 kamarPalingBoros = m;
             }

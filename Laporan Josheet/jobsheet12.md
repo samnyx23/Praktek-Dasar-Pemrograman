@@ -1,36 +1,21 @@
-# JOBSHEET 12 - FUNGSI 1
+# Jobsheet 12 – Fungsi 1
 
-**Identitas Mahasiswa:**
-* **Nama:** Subhan Akbar Mashuri
-* **NIM:** 264107020214
-* **Kelas / No. Presensi:** TI-1D / 27
+**Mata Kuliah:** Dasar Pemrograman 2026
+**Nama:** Subhan Akbar Mashuri
+**Kelas:** TI-1D
 
-___
+> Catatan: bagian `NoAbsen` pada nama class/fungsi diganti dengan nomor absen **27** (contoh: `Kafe27`, `hitungTotalHarga27`).
+> Pada tiap percobaan, bagian **Kode Program** berisi kode dasar sesuai langkah jobsheet. Kode modifikasi dari pertanyaan ditulis di bagian **Jawaban Pertanyaan**.
 
-## 1. TUJUAN PRAKTIKUM
+---
 
-Berikut adalah tujuan pelaksanaan praktikum pada bab ini:
+## 2.1 Percobaan 1: Membuat Fungsi Tanpa Parameter
 
-1. Mahasiswa mampu memahami penggunaan fungsi *static* pada Java dengan parameter dan mengembalikan nilai.
-2. Mahasiswa mampu membuat program menggunakan fungsi *static* dan mengeksekusi fungsi tersebut.
-3. Mahasiswa mampu menggunakan parameter *varargs* dan membandingkan program yang ditulis dengan fungsi dan tanpa fungsi.
-- - -
+### Kode Program (`Kafe27.java`)
 
-## 2. HASIL PERCOBAAN & ANALISIS
-### 2.1 Percobaan 1: Membuat Fungsi Tanpa Parameter
-
-Pada percobaan ini dibuat *package* `Jobsheet12` dan *class* `Kafe27` (nomor absen 27). Di dalamnya dibuat fungsi `Menu()` tanpa parameter yang menampilkan daftar menu kafe, kemudian fungsi tersebut dipanggil dari fungsi `main`. Setelah program dijalankan, hasilnya di-*commit* dan di-*push* ke git:
-```
-git add .
-git commit -m "Jobsheet 12 Percobaan 1: fungsi tanpa parameter"
-git push
-```
-
-#### 2.1.1 Kode Program Java
 ```java
-package Jobsheet12;
-
 public class Kafe27 {
+
     public static void Menu() {
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -39,7 +24,7 @@ public class Kafe27 {
         System.out.println("4. Teh Tarik - Rp 12,000");
         System.out.println("5. Roti Bakar - Rp 10,000");
         System.out.println("6. Mie Goreng - Rp 18,000");
-        System.out.println("==========================");
+        System.out.println("===========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
@@ -48,111 +33,106 @@ public class Kafe27 {
     }
 }
 ```
-#### 2.1.2 Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Percobaan 1]()
+### Contoh Output
 
-#### 2.1.3 Jawaban Pertanyaan / Pertanyaan Refleksi
-* **Pertanyaan 1:** Apakah fungsi tanpa parameter selalu harus bertipe `void`? Jelaskan, lalu berikan satu contoh fungsi tanpa parameter yang mengembalikan nilai dalam konteks program kafe (misalnya `jumlahMenu()` yang mengembalikan nilai 6).
-    * **Jawab:** Tidak harus. Tipe fungsi ditentukan oleh nilai yang dikembalikan, bukan oleh ada atau tidaknya parameter. Fungsi tanpa parameter bertipe `void` jika hanya melakukan aksi (misalnya mencetak menu), dan dapat bertipe `int`, `double`, `String`, dan sebagainya jika mengembalikan nilai dengan `return`. Contoh `jumlahMenu()` yang mengembalikan 6:
-        ```java
-        public static int jumlahMenu() {
-            return 6;
-        }
+```
+===== MENU RESTO KAFE =====
+1. Kopi Hitam - Rp 15,000
+2. Cappuccino - Rp 20,000
+3. Latte - Rp 22,000
+4. Teh Tarik - Rp 12,000
+5. Roti Bakar - Rp 10,000
+6. Mie Goreng - Rp 18,000
+===========================
+Silakan pilih menu yang Anda inginkan.
+```
 
-        public static void main(String[] args) {
-            Menu();
-            System.out.println("Jumlah menu: " + jumlahMenu());
-        }
-        ```
-        Output:
-        ```
-        ... (daftar menu kafe ditampilkan) ...
-        Jumlah menu: 6
-        ```
-* **Pertanyaan 2:** Panggil fungsi `Menu()` sebanyak tiga kali di dalam fungsi `main`, lalu jalankan program. Bandingkan dengan cara menampilkan daftar menu tiga kali dengan menulis langsung perintahnya di `main` tanpa fungsi: berapa baris kode yang harus ditulis pada masing-masing cara? Apa keuntungan menggunakan fungsi?
-    * **Jawab:** Kode pemanggilan tiga kali:
-        ```java
-        public static void main(String[] args) {
-            Menu();
-            Menu();
-            Menu();
-        }
-        ```
-        Output (daftar menu tampil tiga kali):
-        ```
-        ... (daftar menu kafe ditampilkan) ...
-        ... (daftar menu kafe ditampilkan) ...
-        ... (daftar menu kafe ditampilkan) ...
-        ```
-        Jika tanpa fungsi, sembilan perintah `System.out.println` pada daftar menu harus ditulis langsung di `main` dan diulang tiga kali:
-        ```java
-        public static void main(String[] args) {
-            System.out.println("===== MENU RESTO KAFE =====");
-            // ... 8 perintah println lainnya ...
-            System.out.println("Silakan pilih menu yang Anda inginkan.");
+**Screenshot (Output Percobaan 1):**
 
-            // blok 9 baris yang sama ditulis ulang untuk tampilan kedua
-            // blok 9 baris yang sama ditulis ulang untuk tampilan ketiga
-        }
-        ```
-        * Tanpa fungsi: 9 baris x 3 = **27 baris** perintah di `main`.
-        * Dengan fungsi: 9 baris di dalam `Menu()` (ditulis satu kali) + 3 baris pemanggilan = **12 baris** (14 baris jika deklarasi fungsi dan kurung penutupnya ikut dihitung).
-        * Keuntungan fungsi: kode tidak perlu ditulis berulang (*reusable*), program lebih ringkas dan mudah dibaca, jika isi menu berubah cukup diperbaiki di satu tempat, dan program menjadi lebih terstruktur (modular).
-* **Pertanyaan 3:** Hapus kata kunci `static` pada fungsi `Menu()`, lalu kompilasi program. Pesan *error* apa yang muncul? Jelaskan mengapa *error* tersebut terjadi.
-    * **Jawab:** Pesan *error* yang muncul:
-        ```
-        Kafe27.java:15: error: non-static method Menu() cannot be referenced from a static context
-                Menu();
-                ^
-        1 error
-        ```
-        *Error* terjadi karena `main` bersifat `static` (milik *class*, dipanggil JVM tanpa membuat objek), sedangkan `Menu()` tanpa `static` adalah method milik objek (*instance*). Method non-static hanya dapat dipanggil melalui objek, padahal dari dalam `main` yang static belum ada objek `Kafe27`. Perbaikannya adalah menambahkan kembali `static`, atau membuat objek terlebih dahulu: `new Kafe27().Menu();`.
-* **Pertanyaan 4:** Pindahkan deklarasi fungsi `Menu()` ke bawah fungsi `main`, lalu jalankan program. Apakah hasilnya berubah? Uraikan alur eksekusi program, mulai dari program dijalankan sampai daftar menu tampil di layar, lalu jelaskan mengapa urutan penulisan fungsi di dalam *class* tidak memengaruhi urutan eksekusinya.
-    * **Jawab:** Kode dengan `Menu()` berada di bawah `main`:
-        ```java
-        public class Kafe27 {
-            public static void main(String[] args) {
-                Menu();
-            }
+![Output Percobaan 1](img/p1-output.png)
 
-            public static void Menu() {
-                System.out.println("===== MENU RESTO KAFE =====");
-                System.out.println("1. Kopi Hitam - Rp 15,000");
-                System.out.println("2. Cappuccino - Rp 20,000");
-                System.out.println("3. Latte - Rp 22,000");
-                System.out.println("4. Teh Tarik - Rp 12,000");
-                System.out.println("5. Roti Bakar - Rp 10,000");
-                System.out.println("6. Mie Goreng - Rp 18,000");
-                System.out.println("==========================");
-                System.out.println("Silakan pilih menu yang Anda inginkan.");
-            }
-        }
-        ```
-        Hasilnya **tidak berubah**, daftar menu tetap tampil sama seperti sebelumnya:
-        ```
-        ... (daftar menu kafe ditampilkan) ...
-        ```
-        Alur eksekusi:
-        1. JVM memuat *class* `Kafe27` lalu mencari fungsi `main(String[] args)` sebagai titik masuk program.
-        2. Eksekusi dimulai dari baris pertama di dalam `main`, yaitu pemanggilan `Menu();`.
-        3. Kontrol program berpindah ke fungsi `Menu()`, lalu kesembilan perintah `println` dijalankan berurutan sehingga daftar menu tampil di layar.
-        4. Setelah perintah terakhir `Menu()` selesai, kontrol kembali ke `main` pada baris setelah pemanggilan.
-        5. Tidak ada perintah lain di `main`, sehingga program berakhir.
+### Jawaban Pertanyaan
 
-        Urutan penulisan tidak memengaruhi eksekusi karena compiler membaca dan mendaftarkan seluruh fungsi dalam *class* terlebih dahulu sebelum program dijalankan. Urutan eksekusi ditentukan oleh titik masuk `main` dan urutan pemanggilan fungsi, bukan oleh letak penulisan fungsi.
+**1. Apakah fungsi tanpa parameter selalu harus bertipe `void`?**
+
+Tidak. Tipe fungsi ditentukan oleh **ada atau tidaknya nilai yang dikembalikan**, bukan oleh ada atau tidaknya parameter. Fungsi `void` tidak mengembalikan nilai. Fungsi tanpa parameter boleh bertipe `int`, `double`, `String`, dan lainnya selama ada perintah `return`.
+
+Contoh fungsi tanpa parameter yang mengembalikan nilai:
+
+```java
+public static int jumlahMenu() {
+    return 6;
+}
+
+public static void main(String[] args) {
+    int n = jumlahMenu();
+    System.out.println("Jumlah menu di kafe: " + n);
+}
+```
+
+Output:
+
+```
+Jumlah menu di kafe: 6
+```
+
+**2. Memanggil `Menu()` tiga kali, perbandingan jumlah baris, dan keuntungan fungsi**
+
+Kode pemanggilan:
+
+```java
+public static void main(String[] args) {
+    Menu();
+    Menu();
+    Menu();
+}
+```
+
+Hasilnya, daftar menu tampil tiga kali berturut-turut.
+
+| Cara | Jumlah baris di `main` |
+|---|---|
+| Dengan fungsi | 3 baris (`Menu();` x3), ditambah 11 baris definisi fungsi yang ditulis **sekali** |
+| Tanpa fungsi | 9 baris `println` x 3 = **27 baris** |
+
+Keuntungan menggunakan fungsi:
+- Kode lebih ringkas karena tidak perlu menulis ulang perintah yang sama.
+- Dapat dipanggil berulang kali (*reusable*).
+- Mudah dirawat. Jika isi menu berubah, cukup mengubah di satu tempat.
+- `main` lebih mudah dibaca karena dipecah menjadi bagian-bagian yang bernama.
+
+**3. Menghapus kata kunci `static` pada `Menu()`**
+
+Error yang muncul saat kompilasi:
+
+```
+error: non-static method Menu() cannot be referenced from a static context
+```
+
+Penyebab: `main` bersifat `static`, artinya dijalankan tanpa membuat objek dari class. Fungsi tanpa `static` adalah fungsi milik **objek** (*instance method*), sehingga hanya bisa dipanggil lewat objek. Fungsi non-static tidak bisa dipanggil langsung dari konteks static. Solusinya adalah menambahkan `static` kembali, atau memanggilnya melalui objek (`new Kafe27().Menu();`).
+
+**4. Memindahkan `Menu()` ke bawah `main`**
+
+Hasilnya **tidak berubah**, menu tetap tampil.
+
+Alur eksekusi:
+1. Program dijalankan, JVM mencari fungsi `main(String[] args)` sebagai titik awal.
+2. Eksekusi dimulai dari baris pertama di dalam `main`, yaitu `Menu();`.
+3. Eksekusi melompat ke deklarasi fungsi `Menu()` dan menjalankan semua `println` di dalamnya.
+4. Setelah selesai, eksekusi kembali ke `main`, tidak ada baris lagi, program berhenti.
+
+Urutan penulisan tidak memengaruhi urutan eksekusi karena kompiler membaca seluruh isi class lebih dulu, sehingga semua fungsi sudah dikenal. Urutan eksekusi ditentukan oleh **titik awal `main` dan urutan pemanggilan**, bukan oleh letak penulisan fungsi.
+
 ---
 
-### 2.2 Percobaan 2: Membuat Fungsi Dengan Parameter
+## 2.2 Percobaan 2: Membuat Fungsi Dengan Parameter
 
-Pada percobaan ini fungsi `Menu` pada `Kafe27` diubah agar menerima dua parameter, yaitu `namaPelanggan` (`String`) dan `isMember` (`boolean`), lalu dipanggil dari `main` dengan `Menu("Andi", true)`.
+### Kode Program (`Kafe27.java`)
 
-#### 2.2.1 Kode Program Java
 ```java
-package Jobsheet12;
-
 public class Kafe27 {
+
     public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
@@ -167,7 +147,7 @@ public class Kafe27 {
         System.out.println("4. Teh Tarik - Rp 12,000");
         System.out.println("5. Roti Bakar - Rp 10,000");
         System.out.println("6. Mie Goreng - Rp 18,000");
-        System.out.println("==========================");
+        System.out.println("===========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
@@ -176,136 +156,170 @@ public class Kafe27 {
     }
 }
 ```
-#### 2.2.2 Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Percobaan 2]()
+### Contoh Output (`Menu("Andi", true)`)
 
-#### 2.2.3 Jawaban Pertanyaan / Pertanyaan Refleksi
-* **Pertanyaan 1:** Apakah kegunaan parameter di dalam fungsi? Jelaskan dengan mengacu pada parameter `namaPelanggan` dan `isMember` pada fungsi `Menu()`: bagaimana nilai yang dikirim dari `main` memengaruhi output? Bandingkan hasil `Menu("Andi", true)` dan `Menu("Budi", false)` pada langkah 4.
-    * **Jawab:** Parameter berfungsi sebagai wadah untuk menerima data dari luar fungsi, sehingga satu fungsi dapat menghasilkan keluaran yang berbeda sesuai nilai yang dikirim, tanpa harus menulis ulang fungsinya. `namaPelanggan` menentukan nama pada kalimat sapaan, sedangkan `isMember` menentukan apakah pesan diskon member ditampilkan (melalui `if (isMember)`).
+```
+Selamat datang, Andi!
+Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
+===== MENU RESTO KAFE =====
+1. Kopi Hitam - Rp 15,000
+2. Cappuccino - Rp 20,000
+3. Latte - Rp 22,000
+4. Teh Tarik - Rp 12,000
+5. Roti Bakar - Rp 10,000
+6. Mie Goreng - Rp 18,000
+===========================
+Silakan pilih menu yang Anda inginkan.
+```
 
-        Output `Menu("Andi", true)`:
-        ```
-        Selamat datang, Andi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        ... (daftar menu kafe ditampilkan) ...
-        ```
-        Output `Menu("Budi", false)`:
-        ```
-        Selamat datang, Budi!
-        ... (daftar menu kafe ditampilkan) ...
-        ```
-        Pada pemanggilan pertama sapaan memakai nama "Andi" dan muncul pesan diskon member karena `isMember` bernilai `true`. Pada pemanggilan kedua sapaan memakai nama "Budi" dan pesan diskon member tidak muncul karena `isMember` bernilai `false`.
-* **Pertanyaan 2:** Jelaskan perbedaan antara parameter dan argumen dengan menunjuk langsung pada deklarasi `Menu(String namaPelanggan, boolean isMember)` dan pemanggilan `Menu("Andi", true)`.
-    * **Jawab:** **Parameter** adalah variabel yang dituliskan pada deklarasi fungsi, yaitu `String namaPelanggan` dan `boolean isMember` pada `Menu(String namaPelanggan, boolean isMember)`. Parameter menentukan tipe dan jumlah data yang dibutuhkan fungsi. **Argumen** adalah nilai nyata yang dikirim saat fungsi dipanggil, yaitu `"Andi"` dan `true` pada `Menu("Andi", true)`. Saat dipanggil, `"Andi"` disalin ke `namaPelanggan` dan `true` disalin ke `isMember` sesuai urutannya.
-* **Pertanyaan 3:** Coba dua pemanggilan berikut secara bergantian: `Menu()` dan `Menu(true, "Andi")`. Tuliskan pesan *error* yang muncul untuk masing-masing pemanggilan. Berdasarkan kedua *error* tersebut, aturan apa saja yang harus dipenuhi argumen ketika memanggil sebuah fungsi?
-    * **Jawab:** Pemanggilan `Menu()`:
-        ```
-        Kafe27.java:23: error: method Menu in class Kafe27 cannot be applied to given types;
-                Menu();
-                ^
-          required: String,boolean
-          found:    no arguments
-          reason: actual and formal argument lists differ in length
-        1 error
-        ```
-        Pemanggilan `Menu(true, "Andi")`:
-        ```
-        Kafe27.java:23: error: method Menu in class Kafe27 cannot be applied to given types;
-                Menu(true, "Andi");
-                ^
-          required: String,boolean
-          found:    boolean,String
-          reason: argument mismatch; boolean cannot be converted to String
-        1 error
-        ```
-        (Teks pesan dapat sedikit berbeda tergantung compiler atau IDE yang digunakan.) Aturan yang harus dipenuhi argumen saat memanggil fungsi:
-        1. **Jumlah** argumen harus sama dengan jumlah parameter (`Menu()` error karena argumen kurang).
-        2. **Urutan** argumen harus sesuai dengan urutan parameter (`Menu(true, "Andi")` error karena urutannya terbalik).
-        3. **Tipe data** setiap argumen harus cocok atau dapat dikonversi ke tipe parameternya (`boolean` tidak dapat dikonversi ke `String`).
-* **Pertanyaan 4:** Modifikasi program sebagai berikut: (a) Tambahkan parameter `jamKunjung` (int) pada fungsi `Menu()`. Jika `jamKunjung` bernilai 14 sampai 16, tampilkan pesan "Happy Hour! Diskon 20% untuk semua minuman". (b) Ubah fungsi `main` agar nama pelanggan, status member (y/n), dan jam kunjung dibaca dari *keyboard* menggunakan `Scanner`, lalu dikirim sebagai argumen ke `Menu()`. (c) Uji program untuk pelanggan "Budi" yang merupakan member dan datang pukul 15.
-    * **Jawab:** (a) Fungsi `Menu()` diberi parameter ketiga `jamKunjung` dan pesan Happy Hour ditampilkan jika `jamKunjung >= 14 && jamKunjung <= 16`. (b) Fungsi `main` membaca nama, status member (y/n), dan jam kunjung dengan `Scanner`, lalu mengirimnya sebagai argumen ke `Menu()` (tambahkan `import java.util.Scanner;` di baris paling atas file):
-        ```java
-        public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
-            System.out.println("Selamat datang, " + namaPelanggan + "!");
+**Screenshot (Output Percobaan 2):**
 
-            if (isMember) {
-                System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-            }
+![Output Percobaan 2](img/p2-output.png)
 
-            if (jamKunjung >= 14 && jamKunjung <= 16) {
-                System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-            }
+### Jawaban Pertanyaan
 
-            System.out.println("===== MENU RESTO KAFE =====");
-            System.out.println("1. Kopi Hitam - Rp 15,000");
-            System.out.println("2. Cappuccino - Rp 20,000");
-            System.out.println("3. Latte - Rp 22,000");
-            System.out.println("4. Teh Tarik - Rp 12,000");
-            System.out.println("5. Roti Bakar - Rp 10,000");
-            System.out.println("6. Mie Goreng - Rp 18,000");
-            System.out.println("==========================");
-            System.out.println("Silakan pilih menu yang Anda inginkan.");
-        }
-        ```
-        ```java
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
+**1. Kegunaan parameter dan pengaruh nilai dari `main`**
 
-            System.out.print("Masukkan nama pelanggan: ");
-            String nama = sc.nextLine();
-            System.out.print("Apakah member? (y/n): ");
-            boolean isMember = sc.nextLine().equalsIgnoreCase("y");
-            System.out.print("Masukkan jam kunjung: ");
-            int jam = sc.nextInt();
+Parameter berguna untuk **menerima data dari luar fungsi** sehingga satu fungsi dapat menghasilkan perilaku berbeda tergantung data yang dikirim, tanpa harus menulis fungsi baru.
 
-            Menu(nama, isMember, jam);
-        }
-        ```
-        (c) Output pengujian untuk pelanggan "Budi" yang merupakan member dan datang pukul 15:
-        ```
-        Masukkan nama pelanggan: Budi
-        Apakah member? (y/n): y
-        Masukkan jam kunjung: 15
-        Selamat datang, Budi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        Happy Hour! Diskon 20% untuk semua minuman
-        ... (daftar menu kafe ditampilkan) ...
-        ```
-* **Pertanyaan 5:** Perhatikan potongan kode `ubahNama()`. Tuliskan output yang dihasilkan, lalu jelaskan mengapa perubahan nilai `nama` di dalam fungsi `ubahNama()` tidak memengaruhi variabel `nama` di fungsi `main`. Berdasarkan hasil tersebut, apakah parameter sama dengan variabel di `main`? Jelaskan.
-    * **Jawab:** Kode yang dijalankan:
-        ```java
-        public static void ubahNama(String nama) {
-            nama = "Tamu";
-            System.out.println("Di dalam fungsi: " + nama);
-        }
+- `namaPelanggan` menentukan nama yang muncul pada kalimat sapaan.
+- `isMember` menentukan kondisi `if`. Jika `true`, pesan diskon member ditampilkan. Jika `false`, pesan tersebut dilewati.
 
-        public static void main(String[] args) {
-            String nama = "Andi";
-            ubahNama(nama);
-            System.out.println("Di main: " + nama);
-        }
-        ```
-        Output:
-        ```
-        Di dalam fungsi: Tamu
-        Di main: Andi
-        ```
-        Perubahan di dalam fungsi tidak memengaruhi `main` karena Java memakai *pass by value*: saat fungsi dipanggil, nilai argumen disalin ke parameter. Parameter `nama` pada `ubahNama()` adalah variabel lokal tersendiri, terpisah dari variabel `nama` di `main`, dan hanya berlaku di dalam fungsinya. Perintah `nama = "Tamu"` hanya mengubah variabel lokal tersebut, sementara variabel `nama` di `main` tetap bernilai "Andi". Jadi, parameter **tidak sama** dengan variabel di `main`. Keduanya hanya kebetulan memiliki nama yang sama, tetapi merupakan variabel berbeda dengan ruang lingkup (*scope*) berbeda.
----
+Perbandingan hasil:
 
-### 2.3 Percobaan 3: Membuat Fungsi dengan Nilai Kembalian
+| Pemanggilan | Output |
+|---|---|
+| `Menu("Andi", true)` | `Selamat datang, Andi!` lalu muncul pesan diskon member, kemudian daftar menu |
+| `Menu("Budi", false)` | `Selamat datang, Budi!` **tanpa** pesan diskon member, langsung daftar menu |
 
-Pada percobaan ini ditambahkan fungsi `hitungTotalHarga27` yang menerima `pilihanMenu` dan `banyakItem` dan mengembalikan total harga (daftar harga disimpan dalam array `hargaItems`). Fungsi `main` meminta input pesanan dengan `Scanner`, memanggil fungsi tersebut, dan menampilkan `totalBayar`.
+Output `Menu("Budi", false)`:
 
-#### 2.3.1 Kode Program Java
+```
+Selamat datang, Budi!
+===== MENU RESTO KAFE =====
+...
+```
+
+**2. Perbedaan parameter dan argumen**
+
+- **Parameter** adalah variabel yang ditulis pada **deklarasi** fungsi, yaitu `String namaPelanggan` dan `boolean isMember` pada `Menu(String namaPelanggan, boolean isMember)`. Parameter berfungsi sebagai wadah/penampung.
+- **Argumen** adalah **nilai sebenarnya** yang dikirim saat **pemanggilan**, yaitu `"Andi"` dan `true` pada `Menu("Andi", true)`.
+
+Saat fungsi dipanggil, `"Andi"` disalin ke `namaPelanggan` dan `true` disalin ke `isMember`.
+
+**3. Pemanggilan `Menu()` dan `Menu(true, "Andi")`**
+
+`Menu()`:
+
+```
+error: method Menu in class Kafe27 cannot be applied to given types;
+  required: String,boolean
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+```
+
+`Menu(true, "Andi")`:
+
+```
+error: incompatible types: boolean cannot be converted to String
+```
+
+(Pada beberapa versi Java, pesannya berbentuk `cannot be applied to given types ... reason: argument mismatch; boolean cannot be converted to String`.)
+
+Aturan yang harus dipenuhi argumen saat memanggil fungsi:
+1. **Jumlah** argumen harus sama dengan jumlah parameter.
+2. **Tipe data** tiap argumen harus sesuai (atau dapat dikonversi) dengan tipe parameternya.
+3. **Urutan** argumen harus sama dengan urutan parameter pada deklarasi.
+
+**4. Modifikasi: parameter `jamKunjung`, input Scanner, dan uji**
+
 ```java
-package Jobsheet12;
-
 import java.util.Scanner;
 
 public class Kafe27 {
+
+    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
+        System.out.println("Selamat datang, " + namaPelanggan + "!");
+
+        if (isMember) {
+            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+        }
+
+        if (jamKunjung >= 14 && jamKunjung <= 16) {
+            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
+        }
+
+        System.out.println("===== MENU RESTO KAFE =====");
+        System.out.println("1. Kopi Hitam - Rp 15,000");
+        System.out.println("2. Cappuccino - Rp 20,000");
+        System.out.println("3. Latte - Rp 22,000");
+        System.out.println("4. Teh Tarik - Rp 12,000");
+        System.out.println("5. Roti Bakar - Rp 10,000");
+        System.out.println("6. Mie Goreng - Rp 18,000");
+        System.out.println("===========================");
+        System.out.println("Silakan pilih menu yang Anda inginkan.");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Nama pelanggan : ");
+        String nama = sc.nextLine();
+        System.out.print("Member (y/n)   : ");
+        boolean member = sc.nextLine().equalsIgnoreCase("y");
+        System.out.print("Jam kunjung    : ");
+        int jam = sc.nextInt();
+
+        Menu(nama, member, jam);
+    }
+}
+```
+
+Output uji (Budi, member, pukul 15):
+
+```
+Nama pelanggan : Budi
+Member (y/n)   : y
+Jam kunjung    : 15
+Selamat datang, Budi!
+Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
+Happy Hour! Diskon 20% untuk semua minuman
+===== MENU RESTO KAFE =====
+1. Kopi Hitam - Rp 15,000
+2. Cappuccino - Rp 20,000
+3. Latte - Rp 22,000
+4. Teh Tarik - Rp 12,000
+5. Roti Bakar - Rp 10,000
+6. Mie Goreng - Rp 18,000
+===========================
+Silakan pilih menu yang Anda inginkan.
+```
+
+**5. Potongan kode `ubahNama()`**
+
+Output:
+
+```
+Di dalam fungsi: Tamu
+Di main: Andi
+```
+
+Perubahan `nama` di dalam `ubahNama()` tidak memengaruhi `nama` di `main` karena Java menggunakan **pass by value**. Saat fungsi dipanggil, yang dikirim adalah **salinan nilai** dari variabel `nama` di `main`. Parameter `nama` pada `ubahNama()` adalah variabel lokal terpisah. Mengisi ulang `nama = "Tamu"` hanya mengubah variabel lokal tersebut, dan variabel di `main` tidak tersentuh.
+
+Jadi, **parameter tidak sama dengan variabel di `main`**. Keduanya variabel berbeda yang kebetulan bernama sama dan hanya berisi nilai awal yang sama. Masing-masing hanya dikenal di dalam fungsinya sendiri (*scope* lokal).
+
+---
+
+## 2.3 Percobaan 3: Membuat Fungsi dengan Nilai Kembalian
+
+### Kode Program (`Kafe27.java`)
+
+```java
+import java.util.Scanner;
+
+public class Kafe27 {
+
     public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
@@ -320,7 +334,7 @@ public class Kafe27 {
         System.out.println("4. Teh Tarik - Rp 12,000");
         System.out.println("5. Roti Bakar - Rp 10,000");
         System.out.println("6. Mie Goreng - Rp 18,000");
-        System.out.println("==========================");
+        System.out.println("===========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
@@ -346,219 +360,194 @@ public class Kafe27 {
     }
 }
 ```
-#### 2.3.2 Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan (contoh: menu 1 sebanyak 2 porsi):
 
-![Percobaan 3]()
+### Contoh Output
 
-#### 2.3.3 Jawaban Pertanyaan / Pertanyaan Refleksi
-* **Pertanyaan 1:** Sebutkan tipe data nilai kembalian dan parameter fungsi `hitungTotalHarga27` serta arti masing-masing parameter dalam konteks program kafe. Bandingkan dengan fungsi `Menu()` yang bertipe `void`. Kapan suatu fungsi membutuhkan nilai kembalian dan kapan tidak?
-    * **Jawab:** Tipe nilai kembaliannya `int` (total harga dalam rupiah). Parameternya: `pilihanMenu` (`int`), yaitu nomor menu yang dipilih pelanggan (1 sampai 6, dikurangi 1 untuk menjadi indeks array `hargaItems`), dan `banyakItem` (`int`), yaitu jumlah porsi yang dipesan. `Menu()` bertipe `void` karena hanya menampilkan daftar menu ke layar dan tidak menghasilkan nilai untuk dipakai lagi. Fungsi membutuhkan nilai kembalian jika hasilnya akan dipakai oleh pemanggil (disimpan ke variabel, dihitung lagi, atau dibandingkan), seperti `totalBayar`. Fungsi tidak membutuhkannya jika tugasnya hanya melakukan aksi, seperti mencetak ke layar.
-* **Pertanyaan 2:** Lakukan dua percobaan berikut, lalu bandingkan hasilnya: (a) Panggil `hitungTotalHarga27` tanpa menyimpan nilai kembaliannya ke variabel `totalBayar`. (b) Hapus baris `return hargaTotal;` lalu kompilasi. Mana yang menimbulkan *error* dan mana yang tidak? Apa yang dapat disimpulkan tentang aturan penggunaan `return`?
-    * **Jawab:** (a) Pemanggilan tanpa menampung hasil, di `main`:
-        ```java
-        hitungTotalHarga27(pilihanMenu, banyakItem);
-        System.out.println("Selesai");
-        ```
-        Output:
-        ```
-        Selamat datang, Andi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        ... (daftar menu kafe ditampilkan) ...
+```
+Selamat datang, Andi!
+Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
+===== MENU RESTO KAFE =====
+1. Kopi Hitam - Rp 15,000
+2. Cappuccino - Rp 20,000
+3. Latte - Rp 22,000
+4. Teh Tarik - Rp 12,000
+5. Roti Bakar - Rp 10,000
+6. Mie Goreng - Rp 18,000
+===========================
+Silakan pilih menu yang Anda inginkan.
 
-        Masukkan nomor menu yang ingin Anda pesan: 1
-        Masukkan jumlah item yang ingin dipesan: 2
-        Selesai
-        ```
-        Tidak terjadi *error*. Program tetap berjalan, tetapi nilai kembaliannya terbuang sehingga total harga tidak bisa ditampilkan atau dipakai.
+Masukkan nomor menu yang ingin Anda pesan: 2
+Masukkan jumlah item yang ingin dipesan: 3
+Total harga untuk pesanan Anda: Rp60000
+```
 
-        (b) Baris `return hargaTotal;` dihapus:
-        ```
-        Kafe27.java:26: error: missing return statement
-            }
-            ^
-        1 error
-        ```
-        Terjadi *error* kompilasi `missing return statement`. Kesimpulan: fungsi yang bertipe selain `void` **wajib** mengembalikan nilai dengan `return` (bertipe sesuai) pada setiap jalur eksekusinya, sedangkan pemanggil **tidak wajib** menyimpan nilai kembalian tersebut.
-* **Pertanyaan 3:** Jalankan program lalu masukkan nomor menu 7, kemudian 0. *Error* apa yang muncul dan apa penyebabnya? Selanjutnya, modifikasi program agar: (a) pengguna dapat memesan lebih dari satu jenis menu (misalnya menu 1 dan 3 sekaligus) dan program menampilkan total keseluruhan pesanan; (b) nomor menu di luar 1 sampai 6 ditolak dengan pesan "Menu tidak tersedia".
-    * **Jawab:** Input menu 7:
-        ```
-        Selamat datang, Andi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        ... (daftar menu kafe ditampilkan) ...
+**Screenshot (Output Percobaan 3):**
 
-        Masukkan nomor menu yang ingin Anda pesan: 7
-        Masukkan jumlah item yang ingin dipesan: 2
-        Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 6 out of bounds for length 6
-        ```
-        Input menu 0:
-        ```
-        Selamat datang, Andi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        ... (daftar menu kafe ditampilkan) ...
+![Output Percobaan 3](img/p3-output.png)
 
-        Masukkan nomor menu yang ingin Anda pesan: 0
-        Masukkan jumlah item yang ingin dipesan: 2
-        Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 6
-        ```
-        Yang muncul adalah `ArrayIndexOutOfBoundsException`. Penyebabnya, array `hargaItems` hanya memiliki indeks 0 sampai 5, sedangkan program mengakses `hargaItems[pilihanMenu - 1]`. Menu 7 menjadi indeks 6 dan menu 0 menjadi indeks -1, keduanya di luar rentang array karena tidak ada validasi nomor menu.
+Pengecekan: Cappuccino Rp20.000 x 3 = Rp60.000 (sesuai).
 
-        Modifikasi `main` untuk (a) memesan lebih dari satu jenis menu dengan perulangan `do-while` dan menampilkan total keseluruhan, serta (b) menolak nomor menu di luar 1 sampai 6 dengan pesan "Menu tidak tersedia":
-        ```java
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            Menu("Andi", true);
+### Jawaban Pertanyaan
 
-            int totalBayar = 0;
-            String lagi;
+**1. Tipe data kembalian, parameter, dan kapan fungsi butuh nilai kembalian**
 
-            do {
-                System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-                int pilihanMenu = sc.nextInt();
+| Bagian | Tipe | Arti dalam program kafe |
+|---|---|---|
+| Nilai kembalian | `int` | Total harga pesanan dalam rupiah |
+| `pilihanMenu` | `int` | Nomor menu yang dipilih (1-6), dipakai sebagai indeks `hargaItems[pilihanMenu - 1]` |
+| `banyakItem` | `int` | Jumlah porsi yang dipesan |
 
-                if (pilihanMenu < 1 || pilihanMenu > 6) {
-                    System.out.println("Menu tidak tersedia");
-                } else {
-                    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-                    int banyakItem = sc.nextInt();
-                    totalBayar += hitungTotalHarga27(pilihanMenu, banyakItem);
-                }
+`Menu()` bertipe `void` karena tugasnya hanya **menampilkan** daftar menu dan tidak ada hasil yang perlu dibawa kembali ke pemanggil. Sedangkan `hitungTotalHarga27` bertipe `int` karena hasilnya **dibutuhkan lagi** oleh `main` (disimpan ke `totalBayar` lalu ditampilkan).
 
-                sc.nextLine();
-                System.out.print("Pesan menu lain? (y/n): ");
-                lagi = sc.nextLine();
-            } while (lagi.equalsIgnoreCase("y"));
+Fungsi **membutuhkan** nilai kembalian jika hasilnya akan dipakai lagi oleh pemanggil (disimpan, dihitung lanjut, atau dikirim ke fungsi lain). Fungsi **tidak membutuhkan** nilai kembalian jika hanya melakukan aksi, seperti mencetak ke layar.
 
-            System.out.println("Total keseluruhan pesanan Anda: Rp" + totalBayar);
-        }
-        ```
-        Contoh output (menu 7 ditolak, lalu memesan menu 1 sebanyak 2 porsi dan menu 3 sebanyak 1 porsi):
-        ```
-        Selamat datang, Andi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        ... (daftar menu kafe ditampilkan) ...
+**2. Dua percobaan**
 
-        Masukkan nomor menu yang ingin Anda pesan: 7
-        Menu tidak tersedia
-        Pesan menu lain? (y/n): y
+| Percobaan | Hasil |
+|---|---|
+| a. Memanggil `hitungTotalHarga27(...)` tanpa menyimpan ke `totalBayar` | **Tidak error**. Program tetap berjalan, tetapi nilai kembalian dibuang sehingga totalnya tidak bisa ditampilkan atau dipakai. |
+| b. Menghapus `return hargaTotal;` | **Error** saat kompilasi: `error: missing return statement` |
 
-        Masukkan nomor menu yang ingin Anda pesan: 1
-        Masukkan jumlah item yang ingin dipesan: 2
-        Pesan menu lain? (y/n): y
 
-        Masukkan nomor menu yang ingin Anda pesan: 3
-        Masukkan jumlah item yang ingin dipesan: 1
-        Pesan menu lain? (y/n): n
-        Total keseluruhan pesanan Anda: Rp52000
-        ```
-* **Pertanyaan 4:** Buat fungsi baru `hitungDiskon(int total, String kodePromo, boolean isMember)` yang mengembalikan nominal diskon. (a) Jika `kodePromo` adalah "DISKON50", diskonnya 50%. Jika "DISKON30", diskonnya 30%. Selain itu, tampilkan "Kode promo invalid" dan tidak ada diskon dari kode promo. (b) Pelanggan member mendapat tambahan diskon 10%. (c) Fungsi `main` menampilkan total harga, besar diskon, dan total yang harus dibayar. (Petunjuk: perhatikan urutan operasi perkalian dan pembagian pada tipe int agar hasil diskon tidak terpotong.)
-    * **Jawab:** (a) dan (b) dikerjakan di fungsi `hitungDiskon`, sedangkan (c) dikerjakan di `main`. Fungsi `Menu()` dan `hitungTotalHarga27()` tidak berubah:
-        ```java
-        public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
-            int persen = 0;
+Kesimpulan aturan `return`:
+- Fungsi yang bertipe bukan `void` **wajib** mengembalikan nilai (`return`) pada setiap jalur eksekusinya.
+- Pemanggil **boleh** mengabaikan nilai kembalian, tetapi fungsinya tetap harus menyediakan `return`.
 
-            if (kodePromo.equals("DISKON50")) {
-                persen = 50;
-            } else if (kodePromo.equals("DISKON30")) {
-                persen = 30;
-            } else {
-                System.out.println("Kode promo invalid");
-            }
+**3. Memasukkan nomor menu 7 dan 0**
 
-            if (isMember) {
-                persen += 10;
-            }
+Error yang muncul:
 
-            // dikali dulu baru dibagi 100 agar tidak terpotong pada tipe int
-            return total * persen / 100;
+```
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 6 out of bounds for length 6     (menu 7)
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 6    (menu 0)
+```
+
+**Screenshot (Error P3 Pertanyaan 3):**
+
+![Error P3 Pertanyaan 3](img/p3-q3-error-index.png)
+
+Penyebab: array `hargaItems` hanya punya 6 elemen dengan indeks 0-5. Menu 7 diakses sebagai `hargaItems[6]` dan menu 0 sebagai `hargaItems[-1]`, keduanya di luar batas array.
+
+**Modifikasi:** pesan lebih dari satu menu, dan tolak nomor di luar 1-6.
+
+```java
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    Menu("Andi", true);
+
+    int totalSemua = 0;
+    String lagi;
+
+    do {
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+
+        if (pilihanMenu < 1 || pilihanMenu > 6) {
+            System.out.println("Menu tidak tersedia");
+        } else {
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = sc.nextInt();
+            totalSemua += hitungTotalHarga27(pilihanMenu, banyakItem);
         }
 
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            boolean isMember = true;
-            Menu("Andi", isMember);
+        System.out.print("Pesan menu lain? (y/n): ");
+        lagi = sc.next();
+    } while (lagi.equalsIgnoreCase("y"));
 
-            int totalHarga = 0;
-            String lagi;
+    System.out.println("Total keseluruhan pesanan: Rp" + totalSemua);
+}
+```
 
-            do {
-                System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-                int pilihanMenu = sc.nextInt();
+Contoh output (daftar menu di bagian atas tidak ditampilkan ulang):
 
-                if (pilihanMenu < 1 || pilihanMenu > 6) {
-                    System.out.println("Menu tidak tersedia");
-                } else {
-                    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-                    int banyakItem = sc.nextInt();
-                    totalHarga += hitungTotalHarga27(pilihanMenu, banyakItem);
-                }
+```
+Masukkan nomor menu yang ingin Anda pesan: 1
+Masukkan jumlah item yang ingin dipesan: 2
+Pesan menu lain? (y/n): y
 
-                sc.nextLine();
-                System.out.print("Pesan menu lain? (y/n): ");
-                lagi = sc.nextLine();
-            } while (lagi.equalsIgnoreCase("y"));
+Masukkan nomor menu yang ingin Anda pesan: 7
+Menu tidak tersedia
+Pesan menu lain? (y/n): y
 
-            System.out.print("Masukkan kode promo: ");
-            String kodePromo = sc.nextLine();
+Masukkan nomor menu yang ingin Anda pesan: 3
+Masukkan jumlah item yang ingin dipesan: 1
+Pesan menu lain? (y/n): n
+Total keseluruhan pesanan: Rp52000
+```
 
-            int diskon = hitungDiskon(totalHarga, kodePromo, isMember);
-            int totalBayar = totalHarga - diskon;
+Pengecekan: (15.000 x 2) + (22.000 x 1) = 30.000 + 22.000 = Rp52.000.
 
-            System.out.println("Total harga   : Rp" + totalHarga);
-            System.out.println("Diskon        : Rp" + diskon);
-            System.out.println("Total dibayar : Rp" + totalBayar);
-        }
-        ```
-        Perkalian dilakukan lebih dulu (`total * persen / 100`). Jika ditulis `total / 100 * persen`, pembagian bertipe `int` akan memotong desimal lebih awal. Contohnya total 15050 dan diskon 50% menghasilkan 150 x 50 = 7500, padahal seharusnya 7525. Perbandingan *String* memakai `equals()`, bukan `==`.
+**4. Fungsi `hitungDiskon`**
 
-        Contoh output dengan kode `DISKON50` (pelanggan member, sehingga total diskon 50% + 10% = 60%):
-        ```
-        Selamat datang, Andi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        ... (daftar menu kafe ditampilkan) ...
+```java
+public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+    int persen = 0;
 
-        Masukkan nomor menu yang ingin Anda pesan: 1
-        Masukkan jumlah item yang ingin dipesan: 2
-        Pesan menu lain? (y/n): y
+    if (kodePromo.equals("DISKON50")) {
+        persen = 50;
+    } else if (kodePromo.equals("DISKON30")) {
+        persen = 30;
+    } else {
+        System.out.println("Kode promo invalid");
+    }
 
-        Masukkan nomor menu yang ingin Anda pesan: 3
-        Masukkan jumlah item yang ingin dipesan: 1
-        Pesan menu lain? (y/n): n
-        Masukkan kode promo: DISKON50
-        Total harga   : Rp52000
-        Diskon        : Rp31200
-        Total dibayar : Rp20800
-        ```
-        Contoh output dengan kode tidak valid (hanya diskon member 10%):
-        ```
-        Selamat datang, Andi!
-        Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!
-        ... (daftar menu kafe ditampilkan) ...
+    int diskon = total * persen / 100;      // kali dulu, baru bagi
 
-        Masukkan nomor menu yang ingin Anda pesan: 1
-        Masukkan jumlah item yang ingin dipesan: 2
-        Pesan menu lain? (y/n): y
+    if (isMember) {
+        diskon += total * 10 / 100;         // tambahan diskon member 10%
+    }
 
-        Masukkan nomor menu yang ingin Anda pesan: 3
-        Masukkan jumlah item yang ingin dipesan: 1
-        Pesan menu lain? (y/n): n
-        Masukkan kode promo: ABC
-        Kode promo invalid
-        Total harga   : Rp52000
-        Diskon        : Rp5200
-        Total dibayar : Rp46800
-        ```
+    return diskon;
+}
+
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    Menu("Andi", true);
+
+    System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+    int pilihanMenu = sc.nextInt();
+    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+    int banyakItem = sc.nextInt();
+    System.out.print("Kode promo: ");
+    String kodePromo = sc.next();
+    System.out.print("Member (y/n): ");
+    boolean isMember = sc.next().equalsIgnoreCase("y");
+
+    int total = hitungTotalHarga27(pilihanMenu, banyakItem);
+    int diskon = hitungDiskon(total, kodePromo, isMember);
+    int totalBayar = total - diskon;
+
+    System.out.println("Total harga      : Rp" + total);
+    System.out.println("Besar diskon     : Rp" + diskon);
+    System.out.println("Total yang dibayar: Rp" + totalBayar);
+}
+```
+
+Contoh output (menu 3, 2 porsi, kode `DISKON30`, member):
+
+```
+Masukkan nomor menu yang ingin Anda pesan: 3
+Masukkan jumlah item yang ingin dipesan: 2
+Kode promo: DISKON30
+Member (y/n): y
+Total harga      : Rp44000
+Besar diskon     : Rp17600
+Total yang dibayar: Rp26400
+```
+
+Perhitungan: 44.000 x 30 / 100 = 13.200, ditambah 44.000 x 10 / 100 = 4.400, sehingga diskon = 17.600 dan total bayar = 44.000 - 17.600 = 26.400.
+
+Alasan perkalian ditulis lebih dulu: pada tipe `int`, `persen / 100` bernilai `0` (pembagian bilangan bulat membuang pecahan), sehingga `persen / 100 * total` selalu menghasilkan 0. Dengan `total * persen / 100`, perkalian dilakukan dulu sehingga hasilnya tidak terpotong.
+
 ---
 
-### 2.4 Percobaan 4: Fungsi Varargs
+## 2.4 Percobaan 4: Fungsi Varargs
 
-Pada percobaan ini dibuat class `PengunjungCafe27` dengan fungsi `daftarPengunjung` bertipe `void` yang memakai parameter *varargs* (`String...`), lalu dipanggil dengan jumlah argumen yang berbeda-beda.
+### Kode Program (`PengunjungCafe27.java`)
 
-#### 2.4.1 Kode Program Java
 ```java
-package Jobsheet12;
-
 public class PengunjungCafe27 {
+
     static void daftarPengunjung(String... namaPengunjung) {
         System.out.println("Daftar Nama Pengunjung:");
         for (int i = 0; i < namaPengunjung.length; i++) {
@@ -573,143 +562,150 @@ public class PengunjungCafe27 {
     }
 }
 ```
-#### 2.4.2 Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Percobaan 4]()
+### Contoh Output
 
-#### 2.4.3 Jawaban Pertanyaan / Pertanyaan Refleksi
-* **Pertanyaan 1:** Jelaskan arti penulisan parameter `String... namaPengunjung` pada Percobaan 4. Berapa banyak argumen yang boleh dikirim ke fungsi tersebut? Buktikan dengan memanggil `daftarPengunjung()` tanpa argumen: apakah program *error* saat kompilasi, *error* saat dijalankan, atau tetap berjalan? Bagaimana outputnya?
-    * **Jawab:** `String...` adalah *varargs* (*variable-length arguments*), artinya fungsi dapat menerima nol, satu, atau banyak argumen bertipe `String` sekaligus. Java otomatis menampung semua argumen tersebut dalam array `String[]` bernama `namaPengunjung`. Jumlah argumen yang boleh dikirim tidak dibatasi (0 sampai banyak). Pembuktian pemanggilan tanpa argumen:
-        ```java
-        public static void main(String[] args) {
-            daftarPengunjung();
-        }
-        ```
-        Output:
-        ```
-        Daftar Nama Pengunjung:
-        ```
-        Program tidak *error* saat kompilasi maupun saat dijalankan, tetap berjalan normal. `namaPengunjung` menjadi array kosong (`length` = 0) sehingga perulangan tidak dijalankan dan hanya judul "Daftar Nama Pengunjung:" yang tampil.
-* **Pertanyaan 2:** Di dalam fungsi, `namaPengunjung` diperlakukan sebagai array. Buktikan hal tersebut dengan dua cara berikut: (a) Modifikasi fungsi `daftarPengunjung` menggunakan perulangan *for-each*. (b) Jalankan pemanggilan pada potongan kode berikut: `String[] tamu = {"Ali", "Budi", "Citra"}; daftarPengunjung(tamu);` Apa yang dapat disimpulkan tentang hubungan antara parameter varargs dan array?
-    * **Jawab:** (a) Fungsi dengan *for-each*:
-        ```java
-        static void daftarPengunjung(String... namaPengunjung) {
-            System.out.println("Daftar Nama Pengunjung:");
-            for (String nama : namaPengunjung) {
-                System.out.println("- " + nama);
-            }
-        }
-        ```
-        Output pemanggilan pada Percobaan 4 tetap sama:
-        ```
-        Daftar Nama Pengunjung:
-        - Ali
-        - Budi
-        - Citra
-        Daftar Nama Pengunjung:
-        - Andi
-        Daftar Nama Pengunjung:
-        - Doni
-        - Eti
-        - Fahmi
-        - Galih
-        ```
-        (b) Pemanggilan dengan array:
-        ```java
-        public static void main(String[] args) {
-            String[] tamu = {"Ali", "Budi", "Citra"};
-            daftarPengunjung(tamu);
-            System.out.println("Jumlah tamu: " + tamu.length);
-        }
-        ```
-        Output:
-        ```
-        Daftar Nama Pengunjung:
-        - Ali
-        - Budi
-        - Citra
-        Jumlah tamu: 3
-        ```
-        Kesimpulan: parameter *varargs* pada dasarnya adalah array. Di dalam fungsi ia dapat memakai `length`, diakses dengan indeks, dan ditelusuri dengan *for-each*. Fungsi dengan *varargs* juga dapat langsung menerima sebuah array sebagai argumen. Bedanya, *varargs* membuat pemanggilan lebih fleksibel karena argumen dapat ditulis satu per satu tanpa membuat array terlebih dahulu.
-* **Pertanyaan 3:** Ubah fungsi menjadi `daftarPengunjung(int nomorMeja, String... namaPengunjung)` sehingga dapat menampilkan nomor meja beserta daftar pengunjungnya. Kemudian coba ubah deklarasinya menjadi kedua bentuk berikut, lalu kompilasi: (a) `(String... namaPengunjung, int nomorMeja)` (b) `(String... namaPengunjung, int... nomorMeja)` Berdasarkan hasilnya, sebutkan dua aturan penulisan parameter varargs di Java.
-    * **Jawab:** Fungsi dengan nomor meja beserta pemanggilannya:
-        ```java
-        static void daftarPengunjung(int nomorMeja, String... namaPengunjung) {
-            System.out.println("Nomor Meja: " + nomorMeja);
-            System.out.println("Daftar Nama Pengunjung:");
-            for (String nama : namaPengunjung) {
-                System.out.println("- " + nama);
-            }
-        }
+```
+Daftar Nama Pengunjung:
+- Ali
+- Budi
+- Citra
+Daftar Nama Pengunjung:
+- Andi
+Daftar Nama Pengunjung:
+- Doni
+- Eti
+- Fahmi
+- Galih
+```
 
-        public static void main(String[] args) {
-            daftarPengunjung(5, "Ali", "Budi", "Citra");
-            daftarPengunjung(2, "Andi");
-        }
-        ```
-        Output:
-        ```
-        Nomor Meja: 5
-        Daftar Nama Pengunjung:
-        - Ali
-        - Budi
-        - Citra
-        Nomor Meja: 2
-        Daftar Nama Pengunjung:
-        - Andi
-        ```
-        Deklarasi (a) `(String... namaPengunjung, int nomorMeja)`:
-        ```
-        PengunjungCafe27.java:4: error: varargs parameter must be the last parameter
-            static void daftarPengunjung(String... namaPengunjung, int nomorMeja) {
-                                                   ^
-        1 error
-        ```
-        Deklarasi (b) `(String... namaPengunjung, int... nomorMeja)`:
-        ```
-        PengunjungCafe27.java:4: error: varargs parameter must be the last parameter
-            static void daftarPengunjung(String... namaPengunjung, int... nomorMeja) {
-                                                   ^
-        1 error
-        ```
-        Dua aturan penulisan parameter *varargs*:
-        1. Parameter *varargs* harus berada di **posisi paling akhir** pada daftar parameter (bentuk (a) *error*).
-        2. Dalam satu fungsi hanya boleh ada **satu** parameter *varargs* (bentuk (b) *error*).
-* **Pertanyaan 4:** Buat fungsi `hitungTotalBelanja(int... harga)` yang mengembalikan jumlah seluruh harga yang dikirimkan. Uji fungsi tersebut dengan 1, 3, dan 5 argumen, lalu tampilkan hasilnya di fungsi `main`.
-    * **Jawab:**
-        ```java
-        static int hitungTotalBelanja(int... harga) {
-            int total = 0;
-            for (int h : harga) {
-                total += h;
-            }
-            return total;
-        }
+**Screenshot (Output Percobaan 4):**
 
-        public static void main(String[] args) {
-            System.out.println("Total 1 argumen : Rp" + hitungTotalBelanja(15000));
-            System.out.println("Total 3 argumen : Rp" + hitungTotalBelanja(15000, 20000, 22000));
-            System.out.println("Total 5 argumen : Rp" + hitungTotalBelanja(15000, 20000, 22000, 12000, 10000));
-        }
-        ```
-        Output:
-        ```
-        Total 1 argumen : Rp15000
-        Total 3 argumen : Rp57000
-        Total 5 argumen : Rp79000
-        ```
+![Output Percobaan 4](img/p4-output.png)
+
+Perbedaan output: jumlah baris nama mengikuti banyaknya argumen yang dikirim (3, 1, dan 4 nama), padahal fungsinya sama.
+
+### Jawaban Pertanyaan
+
+**1. Arti `String... namaPengunjung`**
+
+Tanda `...` menandakan **varargs** (*variable-length arguments*): fungsi dapat menerima **jumlah argumen bertipe `String` yang tidak tetap**, yaitu nol, satu, atau banyak argumen. Tidak ada batas jumlah tertentu yang ditulis pada deklarasi.
+
+Pembuktian dengan `daftarPengunjung();` (tanpa argumen):
+
+- Kompilasi: **tidak error**.
+- Saat dijalankan: **tidak error**, program tetap berjalan.
+- Output:
+
+```
+Daftar Nama Pengunjung:
+```
+
+Hanya judulnya yang tampil karena `namaPengunjung` berupa array kosong (`length = 0`) sehingga perulangan tidak dijalankan.
+
+**2. `namaPengunjung` diperlakukan sebagai array**
+
+a. Versi `for-each`:
+
+```java
+static void daftarPengunjung(String... namaPengunjung) {
+    System.out.println("Daftar Nama Pengunjung:");
+    for (String nama : namaPengunjung) {
+        System.out.println("- " + nama);
+    }
+}
+```
+
+Output sama seperti versi `for` biasa. `for-each` hanya bisa dipakai pada array atau koleksi, sehingga terbukti `namaPengunjung` adalah array.
+
+b. Pemanggilan dengan array:
+
+```java
+String[] tamu = {"Ali", "Budi", "Citra"};
+daftarPengunjung(tamu);
+```
+
+Output:
+
+```
+Daftar Nama Pengunjung:
+- Ali
+- Budi
+- Citra
+```
+
+Kesimpulan: parameter varargs pada dasarnya adalah **array** di dalam fungsi (`String...` setara dengan `String[]`), dan fungsi varargs boleh dipanggil dengan beberapa argumen terpisah **atau** dengan langsung mengirim sebuah array.
+
+**3. Menambah `nomorMeja` dan percobaan urutan varargs**
+
+```java
+static void daftarPengunjung(int nomorMeja, String... namaPengunjung) {
+    System.out.println("Meja nomor " + nomorMeja);
+    System.out.println("Daftar Nama Pengunjung:");
+    for (String nama : namaPengunjung) {
+        System.out.println("- " + nama);
+    }
+}
+
+public static void main(String[] args) {
+    daftarPengunjung(5, "Ali", "Budi", "Citra");
+}
+```
+
+Output:
+
+```
+Meja nomor 5
+Daftar Nama Pengunjung:
+- Ali
+- Budi
+- Citra
+```
+
+Percobaan deklarasi lain:
+
+| Deklarasi | Hasil kompilasi |
+|---|---|
+| a. `(String... namaPengunjung, int nomorMeja)` | `error: varargs parameter must be the last parameter` |
+| b. `(String... namaPengunjung, int... nomorMeja)` | `error: varargs parameter must be the last parameter` |
+
+Dua aturan penulisan parameter varargs:
+1. Parameter varargs **harus berada di posisi paling akhir** dalam daftar parameter.
+2. Dalam satu fungsi hanya boleh ada **satu** parameter varargs.
+
+**4. Fungsi `hitungTotalBelanja(int... harga)`**
+
+```java
+static int hitungTotalBelanja(int... harga) {
+    int total = 0;
+    for (int h : harga) {
+        total += h;
+    }
+    return total;
+}
+
+public static void main(String[] args) {
+    System.out.println("1 argumen : " + hitungTotalBelanja(15000));
+    System.out.println("3 argumen : " + hitungTotalBelanja(15000, 20000, 22000));
+    System.out.println("5 argumen : " + hitungTotalBelanja(15000, 20000, 22000, 12000, 10000));
+}
+```
+
+Output:
+
+```
+1 argumen : 15000
+3 argumen : 57000
+5 argumen : 79000
+```
+
 ---
 
-### 2.5 Percobaan 5: Pembuatan Kode Program dengan Fungsi versus Tanpa Fungsi
+## 2.5 Percobaan 5: Kode Program dengan Fungsi versus Tanpa Fungsi
 
-Pada percobaan ini dibuat program `HitungBalok27` untuk menghitung luas persegi panjang dan volume balok dalam dua versi, yaitu tanpa fungsi dan dengan fungsi (`hitungLuas` dan `hitungVolume`). Kedua versi memakai nama *class* yang sama sehingga dijalankan secara bergantian.
+### Kode Program Tanpa Fungsi (`HitungBalok27.java`)
 
-#### 2.5.1 Kode Program Java
-**Versi tanpa fungsi:**
 ```java
-package Jobsheet12;
-
 import java.util.Scanner;
 
 public class HitungBalok27 {
@@ -735,13 +731,14 @@ public class HitungBalok27 {
     }
 }
 ```
-**Versi dengan fungsi:**
-```java
-package Jobsheet12;
 
+### Kode Program Dengan Fungsi (`HitungBalok27.java`)
+
+```java
 import java.util.Scanner;
 
 public class HitungBalok27 {
+
     static int hitungLuas(int pjg, int lb) {
         int Luas = pjg * lb;
         return Luas;
@@ -775,19 +772,9 @@ public class HitungBalok27 {
     }
 }
 ```
-#### 2.5.2 Hasil Running / Screenshot Output
-Validasi hasil dengan contoh input panjang = 4, lebar = 3, tinggi = 5 (perhitungan manual: luas = 4 x 3 = 12, volume = 12 x 5 = 60). Output versi tanpa fungsi:
-```
-Masukkan panjang
-4
-Masukkan lebar
-3
-Masukkan tinggi
-5
-Luas persegi panjang adalah 12
-Volume balok adalah 60
-```
-Output versi dengan fungsi:
+
+### Contoh Output (validasi dengan input p = 4, l = 3, t = 5)
+
 ```
 Masukkan panjang
 4
@@ -798,340 +785,299 @@ Masukkan tinggi
 Luas Persegi Panjang adalah 12
 Volume Balok adalah 60
 ```
-Contoh input kedua: panjang = 10, lebar = 2, tinggi = 3 (luas = 20, volume = 20 x 3 = 60):
+
+**Screenshot (Output Percobaan 5):**
+
+![Output Percobaan 5](img/p5-output.png)
+
+Validasi manual: luas = 4 x 3 = 12 dan volume = 4 x 3 x 5 = 60 (sesuai).
+
+### Jawaban Pertanyaan
+
+**1. Perbandingan output dan urutan eksekusi versi dengan fungsi**
+
+Output kedua versi **sama**: luas = 12 dan volume = 60. Perbedaan hanya pada cara kodenya disusun.
+
+Urutan eksekusi versi dengan fungsi:
+1. Program dijalankan dari `main`.
+2. `Scanner` dibuat, lalu pengguna memasukkan `p = 4`, `l = 3`, `t = 5`.
+3. `L = hitungLuas(p, l)`: eksekusi melompat ke `hitungLuas` dengan `pjg = 4`, `lb = 3`, menghitung `Luas = 12`, lalu `return 12`. Nilai 12 disimpan di `L` dan ditampilkan.
+4. `vol = hitungVolume(t, p, l)`: eksekusi melompat ke `hitungVolume` dengan `tinggi = 5`, `a = 4`, `b = 3`.
+5. Di dalam `hitungVolume`, ekspresi `hitungLuas(a, b)` dipanggil. Eksekusi melompat ke `hitungLuas` dengan `pjg = 4`, `lb = 3`, lalu `return 12` kembali ke `hitungVolume`.
+6. `hitungVolume` menghitung `12 * 5 = 60`, lalu `return 60` ke `main`.
+7. Nilai 60 disimpan di `vol` dan ditampilkan, `input.close()` dijalankan, program selesai.
+
+Urutan pemanggilan: `main` -> `hitungVolume` -> `hitungLuas`. Fungsi yang dipanggil paling akhir selesai paling awal.
+
+**2. Program `LacakFungsi`**
+
+Output yang dihasilkan (ada spasi di akhir tiap baris):
+
 ```
-Masukkan panjang
-10
-Masukkan lebar
-2
-Masukkan tinggi
-3
-Luas Persegi Panjang adalah 20
-Volume Balok adalah 60
+8 6 4 2 
+3 1 
 ```
-Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Percobaan 5]()
+Urutan pemanggilan:
+- Baris 18: `kali2(3)` menghasilkan 6, sehingga `a = 6`.
+- Baris 19: argumen dihitung lebih dulu. `kali2(1)` = 2, lalu `tambah(6, 2)` = 8, sehingga `b = 8`.
+- Baris 20: `cetak(8)` mencetak dari 8 turun dengan selisih 2 selama `i > 0`, yaitu `8 6 4 2`, lalu pindah baris.
+- Baris 21: pemanggilan dihitung dari yang terdalam. `-a` = -6, `tambah(8, -6)` = 2, lalu `+ 1` = 3, kemudian `cetak(3)` mencetak `3 1` (karena berikutnya `i = -1` sehingga berhenti) lalu pindah baris.
 
-#### 2.5.3 Jawaban Pertanyaan / Pertanyaan Refleksi
-* **Pertanyaan 1:** Jalankan program `HitungBalok27` versi tanpa fungsi dan versi dengan fungsi menggunakan input panjang = 4, lebar = 3, dan tinggi = 5. Apakah outputnya sama? Uraikan urutan eksekusi pada versi dengan fungsi, mulai dari program dijalankan sampai luas persegi panjang dan volume balok tampil, termasuk saat fungsi `hitungLuas` dipanggil dari dalam `hitungVolume`.
-    * **Jawab:** Nilai output kedua versi **sama**, yaitu luas = 12 dan volume = 60 (lihat output pada 2.5.2). Urutan eksekusi versi dengan fungsi:
-        1. JVM menjalankan `main`, membuat `Scanner`, lalu membaca `p = 4`, `l = 3`, dan `t = 5`.
-        2. Pada `L = hitungLuas(p, l);` kontrol berpindah ke `hitungLuas` dengan `pjg = 4` dan `lb = 3`. Fungsi menghitung `Luas = 12` lalu `return 12`, sehingga `L = 12` di `main`, kemudian luas ditampilkan.
-        3. Pada `vol = hitungVolume(t, p, l);` kontrol berpindah ke `hitungVolume` dengan `tinggi = 5`, `a = 4`, dan `b = 3`.
-        4. Di dalam `hitungVolume`, pemanggilan `hitungLuas(a, b)` membuat kontrol berpindah lagi ke `hitungLuas(4, 3)`, yang mengembalikan 12 ke `hitungVolume` (`main` dan `hitungVolume` sama-sama masih menunggu).
-        5. `hitungVolume` menghitung `volume = 12 * 5 = 60` lalu `return 60` ke `main`, sehingga `vol = 60`.
-        6. `main` menampilkan volume, menutup `Scanner`, dan program selesai.
-* **Pertanyaan 2:** Perhatikan program berikut. Tanpa menjalankannya, tuliskan output program tersebut, lalu jalankan untuk memeriksa jawaban Anda. Jelaskan urutan pemanggilan fungsi yang terjadi pada baris 18 sampai 21.
-    * **Jawab:** Program yang diuji:
-        ```java
-        static int kali2(int x) {
-            return x * 2;
+**3. Menukar urutan argumen `hitungVolume`**
+
+Jika diubah menjadi `hitungVolume(p, l, t)`, maka `tinggi = p = 4`, `a = l = 3`, `b = t = 5`, sehingga hasilnya `hitungLuas(3, 5) * 4 = 15 * 4 = 60`. Hasilnya **tidak berbeda** karena volume adalah hasil perkalian tiga bilangan dan perkalian bersifat komutatif (urutan tidak memengaruhi hasil).
+
+Contoh fungsi yang hasilnya salah jika urutan argumen tertukar:
+
+```java
+static int selisih(int a, int b) {
+    return a - b;
+}
+```
+
+`selisih(10, 3)` = 7, sedangkan `selisih(3, 10)` = -7. Contoh lain: `hitungTotalHarga27(2, 3)` (menu 2 sebanyak 3 porsi = Rp60.000) berbeda dengan `hitungTotalHarga27(3, 2)` (menu 3 sebanyak 2 porsi = Rp44.000).
+
+**Compiler tidak dapat mendeteksi** kesalahan tersebut karena kedua argumen bertipe sama (`int`, `int`), sehingga pemanggilannya sah secara tipe data. Ini kesalahan **logika**, bukan kesalahan sintaks. Berbeda dengan `Menu(true, "Andi")` di Percobaan 2, yang langsung ditolak compiler karena tipe `boolean` dan `String` tidak sesuai dengan urutan parameternya. Compiler hanya memeriksa kesesuaian tipe, bukan makna argumen.
+
+**4. Fungsi `hitungLuasPermukaanBalok` untuk 3 balok**
+
+```java
+import java.util.Scanner;
+
+public class HitungBalok27 {
+
+    static int hitungLuas(int pjg, int lb) {
+        int Luas = pjg * lb;
+        return Luas;
+    }
+
+    static int hitungVolume(int tinggi, int a, int b) {
+        int volume = hitungLuas(a, b) * tinggi;
+        return volume;
+    }
+
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("\nBalok ke-" + i);
+            System.out.print("Masukkan panjang : ");
+            int p = input.nextInt();
+            System.out.print("Masukkan lebar   : ");
+            int l = input.nextInt();
+            System.out.print("Masukkan tinggi  : ");
+            int t = input.nextInt();
+
+            System.out.println("Luas permukaan   : " + hitungLuasPermukaanBalok(p, l, t));
+            System.out.println("Volume           : " + hitungVolume(t, p, l));
         }
+        input.close();
+    }
+}
+```
 
-        static int tambah(int a, int b) {
-            return a + b;
-        }
+Contoh output:
 
-        static void cetak(int n) {
-            for (int i = n; i > 0; i -= 2) {
-                System.out.print(i + " ");
-            }
-            System.out.println();
-        }
+```
+Balok ke-1
+Masukkan panjang : 4
+Masukkan lebar   : 3
+Masukkan tinggi  : 5
+Luas permukaan   : 94
+Volume           : 60
 
-        public static void main(String[] args) {
-            int a = kali2(3);
-            int b = tambah(a, kali2(1));
-            cetak(b);
-            cetak(tambah(b, -a) + 1);
-        }
-        ```
-        Output:
-        ```
-        8 6 4 2 
-        3 1 
-        ```
-        Urutan pemanggilan fungsi pada `main`:
-        1. **Baris 18**, `int a = kali2(3);` memanggil `kali2(3)` yang mengembalikan 6, sehingga `a = 6`.
-        2. **Baris 19**, `int b = tambah(a, kali2(1));` argumen dievaluasi dahulu: `a` bernilai 6 dan `kali2(1)` dipanggil menghasilkan 2. Setelah itu `tambah(6, 2)` dipanggil dan mengembalikan 8, sehingga `b = 8`.
-        3. **Baris 20**, `cetak(b);` memanggil `cetak(8)`. Perulangan mencetak 8, 6, 4, 2 (turun 2 setiap kali) lalu pindah baris.
-        4. **Baris 21**, `cetak(tambah(b, -a) + 1);` fungsi paling dalam dijalankan dahulu: `tambah(8, -6)` menghasilkan 2, lalu ditambah 1 menjadi 3, baru `cetak(3)` dipanggil dan mencetak 3, 1.
-* **Pertanyaan 3:** Fungsi `hitungVolume` dideklarasikan dengan urutan parameter `(int tinggi, int a, int b)` dan dipanggil dengan `hitungVolume(t, p, l)`. Jika pemanggilan diubah menjadi `hitungVolume(p, l, t)`, apakah hasilnya berbeda? Mengapa? Berikan satu contoh fungsi lain yang hasilnya menjadi salah jika urutan argumennya tertukar. Apakah *compiler* dapat mendeteksi kesalahan tersebut? Bandingkan dengan pemanggilan `Menu(true, "Andi")` di Percobaan 2.
-    * **Jawab:** Percobaan dengan kedua urutan argumen serta contoh fungsi `kurang`:
-        ```java
-        static int hitungLuas(int pjg, int lb) {
-            return pjg * lb;
-        }
+Balok ke-2
+Masukkan panjang : 2
+Masukkan lebar   : 2
+Masukkan tinggi  : 2
+Luas permukaan   : 24
+Volume           : 8
 
-        static int hitungVolume(int tinggi, int a, int b) {
-            return hitungLuas(a, b) * tinggi;
-        }
+Balok ke-3
+Masukkan panjang : 6
+Masukkan lebar   : 5
+Masukkan tinggi  : 3
+Luas permukaan   : 126
+Volume           : 90
+```
 
-        static int kurang(int a, int b) {
-            return a - b;
-        }
+Perbandingan dengan versi tanpa fungsi:
 
-        public static void main(String[] args) {
-            int p = 4, l = 3, t = 5;
-            System.out.println(hitungVolume(t, p, l));
-            System.out.println(hitungVolume(p, l, t));
-            System.out.println(kurang(10, 3));
-            System.out.println(kurang(3, 10));
-        }
-        ```
-        Output:
-        ```
-        60
-        60
-        7
-        -7
-        ```
-        Hasil `hitungVolume(p, l, t)` **tidak berbeda** (tetap 60) karena rumus volume balok adalah perkalian tiga nilai (`a * b * tinggi`) dan perkalian bersifat komutatif, sehingga urutannya tidak memengaruhi hasil. Meski begitu, urutan tetap sebaiknya diikuti agar makna parameter (`tinggi`, `a`, `b`) tetap benar.
+| Aspek | Dengan fungsi | Tanpa fungsi |
+|---|---|---|
+| Panjang kode | Lebih ringkas, rumus ditulis **sekali** lalu dipanggil berkali-kali | Rumus harus disalin untuk tiap balok, kode memanjang |
+| Memperbaiki rumus yang salah | Cukup ubah di **satu tempat** (dalam fungsi), semua pemanggilan ikut benar | Harus mengubah di **setiap salinan**, rawan ada yang terlewat |
+| Keterbacaan | `main` jelas karena memakai nama seperti `hitungVolume` | `main` penuh rumus berulang |
 
-        Contoh fungsi yang hasilnya salah jika argumen tertukar adalah `kurang(int a, int b)`: `kurang(10, 3)` menghasilkan 7, sedangkan `kurang(3, 10)` menghasilkan -7. *Compiler* **tidak dapat** mendeteksi kesalahan ini karena kedua argumen bertipe sama (`int`), sehingga tidak ada pelanggaran tipe data. *Compiler* hanya memeriksa jumlah dan tipe argumen, bukan makna argumen. Berbeda dengan `Menu(true, "Andi")` pada Percobaan 2, yang langsung *error* karena tipe argumennya berbeda (`boolean` dan `String`) sehingga tidak cocok dengan parameter `(String, boolean)`.
-* **Pertanyaan 4:** Tambahkan fungsi `hitungLuasPermukaanBalok(int p, int l, int t)` yang memanfaatkan fungsi `hitungLuas`. Kemudian gunakan program tersebut untuk menghitung luas permukaan dan volume 3 balok dengan ukuran berbeda. Bandingkan jika hal yang sama dilakukan pada versi tanpa fungsi: versi mana yang kodenya lebih ringkas dan lebih mudah diperbaiki jika ada rumus yang salah? Jelaskan alasannya.
-    * **Jawab:** Rumus luas permukaan balok adalah 2 x (pl + pt + lt):
-        ```java
-        static int hitungLuas(int pjg, int lb) {
-            int Luas = pjg * lb;
-            return Luas;
-        }
+Jadi, **versi dengan fungsi** lebih ringkas dan lebih mudah diperbaiki karena logika perhitungan terpusat di satu tempat.
 
-        static int hitungVolume(int tinggi, int a, int b) {
-            int volume = hitungLuas(a, b) * tinggi;
-            return volume;
-        }
-
-        static int hitungLuasPermukaanBalok(int p, int l, int t) {
-            return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
-        }
-
-        public static void main(String[] args) {
-            Scanner input = new Scanner(System.in);
-
-            for (int i = 1; i <= 3; i++) {
-                System.out.println("Balok ke-" + i);
-
-                System.out.println("Masukkan panjang");
-                int p = input.nextInt();
-                System.out.println("Masukkan lebar");
-                int l = input.nextInt();
-                System.out.println("Masukkan tinggi");
-                int t = input.nextInt();
-
-                System.out.println("Luas Permukaan Balok adalah " + hitungLuasPermukaanBalok(p, l, t));
-                System.out.println("Volume Balok adalah " + hitungVolume(t, p, l));
-            }
-
-            input.close();
-        }
-        ```
-        Output untuk tiga balok (4 x 3 x 5, 2 x 2 x 2, dan 10 x 5 x 3):
-        ```
-        Balok ke-1
-        Masukkan panjang
-        4
-        Masukkan lebar
-        3
-        Masukkan tinggi
-        5
-        Luas Permukaan Balok adalah 94
-        Volume Balok adalah 60
-        Balok ke-2
-        Masukkan panjang
-        2
-        Masukkan lebar
-        2
-        Masukkan tinggi
-        2
-        Luas Permukaan Balok adalah 24
-        Volume Balok adalah 8
-        Balok ke-3
-        Masukkan panjang
-        10
-        Masukkan lebar
-        5
-        Masukkan tinggi
-        3
-        Luas Permukaan Balok adalah 190
-        Volume Balok adalah 150
-        ```
-        Versi **dengan fungsi** lebih ringkas dan lebih mudah diperbaiki. Rumus luas, volume, dan luas permukaan cukup ditulis satu kali lalu dipanggil untuk setiap balok. Jika ada rumus yang salah, perbaikan hanya dilakukan di satu fungsi dan berlaku untuk semua pemanggilan. Pada versi **tanpa fungsi**, rumus harus disalin untuk masing-masing dari 3 balok (rumus luas permukaan yang panjang ikut diulang), sehingga kode lebih panjang. Jika ada rumus salah, harus diperbaiki di 3 tempat dan ada risiko ada yang terlewat atau salah ketik.
 ---
 
-## 3. TUGAS
-### 3.1 Tugas 1: Program Bangun Ruang (Tabung dan Kerucut)
+## 3. Tugas
 
-Nomor absen 27 adalah **ganjil**, sehingga dibuat class `TabungKerucut27` dengan fungsi `luasLingkaran`, `volumeTabung` (memanggil `luasLingkaran`), `luasPermukaanTabung` (memanggil `luasLingkaran`), dan `volumeKerucut` (memanggil `volumeTabung` lalu dibagi 3). Fungsi `main` menampilkan menu berulang dan berhenti ketika pengguna memilih 0.
+> Nomor absen **27** (ganjil), sehingga Tugas 1 memakai varian **TabungKerucut**.
+> Jika muncul `InputMismatchException` saat mengetik bilangan desimal, ketik dengan koma (misalnya `12,5`), tergantung pengaturan bahasa komputer.
 
-**Soal:** Buatlah program bangun ruang sesuai nomor absen Anda. Pada setiap varian, minimal ada satu fungsi yang memanggil fungsi lain.
-> a. Nomor absen **ganjil**: buat class `TabungKerucutNoAbsen` dengan fungsi `luasLingkaran(double r)` yang mengembalikan luas lingkaran, `volumeTabung(double r, double t)` yang memanggil fungsi `luasLingkaran`, `luasPermukaanTabung(double r, double t)`, dan `volumeKerucut(double r, double t)` yang memanggil fungsi `volumeTabung` lalu membaginya dengan 3.
-> b. Nomor absen genap: buat class `KubusLimasNoAbsen` (tidak dikerjakan karena nomor absen 27 ganjil).
-> c. Fungsi `main` menampilkan menu pilihan perhitungan secara berulang, membaca input yang diperlukan, memanggil fungsi yang sesuai, dan berhenti ketika pengguna memilih 0.
+### Tugas 1: Program Bangun Ruang (`TabungKerucut27.java`)
 
-#### 3.1.1 Kode Program Java
+Fungsi yang dibuat: `luasLingkaran`, `volumeTabung` (memanggil `luasLingkaran`), `luasPermukaanTabung`, dan `volumeKerucut` (memanggil `volumeTabung` lalu membagi dengan 3). Fungsi `main` menampilkan menu berulang dengan `do-while` dan berhenti saat pengguna memilih `0`.
+
 ```java
-package Jobsheet12;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 public class TabungKerucut27 {
+
     static double luasLingkaran(double r) {
         return Math.PI * r * r;
     }
 
     static double volumeTabung(double r, double t) {
-        return luasLingkaran(r) * t;
+        return luasLingkaran(r) * t;          // memanggil luasLingkaran
     }
 
     static double luasPermukaanTabung(double r, double t) {
-        return 2 * luasLingkaran(r) + 2 * Math.PI * r * t;
+        return 2 * Math.PI * r * (r + t);
     }
 
     static double volumeKerucut(double r, double t) {
-        return volumeTabung(r, t) / 3;
+        return volumeTabung(r, t) / 3;        // memanggil volumeTabung
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in).useLocale(Locale.US);
-        int pilihan;
+        Scanner sc = new Scanner(System.in);
+        int pilih;
 
         do {
-            System.out.println("\n===== MENU PERHITUNGAN =====");
-            System.out.println("1. Luas lingkaran");
-            System.out.println("2. Volume tabung");
-            System.out.println("3. Luas permukaan tabung");
-            System.out.println("4. Volume kerucut");
+            System.out.println("\n===== MENU BANGUN RUANG =====");
+            System.out.println("1. Luas Lingkaran");
+            System.out.println("2. Volume Tabung");
+            System.out.println("3. Luas Permukaan Tabung");
+            System.out.println("4. Volume Kerucut");
             System.out.println("0. Keluar");
             System.out.print("Pilih menu: ");
-            pilihan = sc.nextInt();
+            pilih = sc.nextInt();
 
-            if (pilihan >= 1 && pilihan <= 4) {
-                System.out.print("Masukkan jari-jari: ");
+            if (pilih >= 1 && pilih <= 4) {
+                System.out.print("Masukkan jari-jari (r): ");
                 double r = sc.nextDouble();
                 double t = 0;
-
-                if (pilihan != 1) {
-                    System.out.print("Masukkan tinggi: ");
+                if (pilih != 1) {
+                    System.out.print("Masukkan tinggi (t): ");
                     t = sc.nextDouble();
                 }
 
-                switch (pilihan) {
-                    case 1:
-                        System.out.printf("Luas lingkaran = %.2f%n", luasLingkaran(r));
-                        break;
-                    case 2:
-                        System.out.printf("Volume tabung = %.2f%n", volumeTabung(r, t));
-                        break;
-                    case 3:
-                        System.out.printf("Luas permukaan tabung = %.2f%n", luasPermukaanTabung(r, t));
-                        break;
-                    case 4:
-                        System.out.printf("Volume kerucut = %.2f%n", volumeKerucut(r, t));
-                        break;
+                double hasil;
+                String nama;
+                if (pilih == 1) {
+                    hasil = luasLingkaran(r);
+                    nama = "Luas lingkaran";
+                } else if (pilih == 2) {
+                    hasil = volumeTabung(r, t);
+                    nama = "Volume tabung";
+                } else if (pilih == 3) {
+                    hasil = luasPermukaanTabung(r, t);
+                    nama = "Luas permukaan tabung";
+                } else {
+                    hasil = volumeKerucut(r, t);
+                    nama = "Volume kerucut";
                 }
-            } else if (pilihan != 0) {
+                System.out.printf("%s = %.2f%n", nama, hasil);
+            } else if (pilih != 0) {
                 System.out.println("Menu tidak tersedia");
             }
-        } while (pilihan != 0);
+        } while (pilih != 0);
 
         System.out.println("Program selesai.");
-        sc.close();
     }
 }
 ```
-#### 3.1.2 Hasil Running / Screenshot Output
-Berikut contoh *output* untuk jari-jari 7 dan tinggi 10 (termasuk pilihan menu yang tidak tersedia dan keluar dengan 0):
-```
-===== MENU PERHITUNGAN =====
-1. Luas lingkaran
-2. Volume tabung
-3. Luas permukaan tabung
-4. Volume kerucut
-0. Keluar
-Pilih menu: 1
-Masukkan jari-jari: 7
-Luas lingkaran = 153.94
 
-... (menu ditampilkan kembali) ...
+Contoh output (memilih menu 2, menu 4, lalu 0, dengan r = 7 dan t = 10):
+
+```
+
+===== MENU BANGUN RUANG =====
+1. Luas Lingkaran
+2. Volume Tabung
+3. Luas Permukaan Tabung
+4. Volume Kerucut
+0. Keluar
 Pilih menu: 2
-Masukkan jari-jari: 7
-Masukkan tinggi: 10
+Masukkan jari-jari (r): 7
+Masukkan tinggi (t): 10
 Volume tabung = 1539.38
 
-... (menu ditampilkan kembali) ...
-Pilih menu: 3
-Masukkan jari-jari: 7
-Masukkan tinggi: 10
-Luas permukaan tabung = 747.70
-
-... (menu ditampilkan kembali) ...
+===== MENU BANGUN RUANG =====
+1. Luas Lingkaran
+2. Volume Tabung
+3. Luas Permukaan Tabung
+4. Volume Kerucut
+0. Keluar
 Pilih menu: 4
-Masukkan jari-jari: 7
-Masukkan tinggi: 10
+Masukkan jari-jari (r): 7
+Masukkan tinggi (t): 10
 Volume kerucut = 513.13
 
-... (menu ditampilkan kembali) ...
-Pilih menu: 9
-Menu tidak tersedia
-
-... (menu ditampilkan kembali) ...
+===== MENU BANGUN RUANG =====
+1. Luas Lingkaran
+2. Volume Tabung
+3. Luas Permukaan Tabung
+4. Volume Kerucut
+0. Keluar
 Pilih menu: 0
 Program selesai.
 ```
-![Tugas 1]()
+
+**Screenshot (Output Tugas 1):**
+
+![Output Tugas 1](img/t1-output.png)
+
+Pengecekan: volume tabung = 3,14159 x 7 x 7 x 10 = 1539,38, dan volume kerucut = 1539,38 / 3 = 513,13.
 
 ---
 
-### 3.2 Tugas 2: Bank Sampah
+### Tugas 2: Bank Sampah (`BankSampah27.java`)
 
-Class `BankSampah27` berisi fungsi `inputSetoran` (mengembalikan `double[]`), `tampilSetoran`, `totalSetoran`, `hitungSaldo` (harga Rp3.000 per kg), dan `nasabahTerbanyak` (mengembalikan indeks). Fungsi `main` membaca jumlah nasabah N lalu memanggil seluruh fungsi tersebut.
+| Fungsi | Parameter | Return | Tugas |
+|---|---|---|---|
+| `inputSetoran` | `int n` | `double[]` | Membaca setoran tiap nasabah |
+| `tampilSetoran` | `double[] setoran` | `void` | Menampilkan setoran tiap nasabah |
+| `totalSetoran` | `double[] setoran` | `double` | Menjumlahkan seluruh setoran |
+| `hitungSaldo` | `double berat, double hargaPerKg` | `double` | Menghitung saldo (berat x harga) |
+| `nasabahTerbanyak` | `double[] setoran` | `int` | Mencari indeks setoran terbesar |
 
-**Soal:** Sebuah bank sampah mencatat berat setoran sampah (kg) dari **N** nasabah. Buatlah class `BankSampahNoAbsen` yang di dalamnya terdapat fungsi-fungsi berikut:
-> a. `inputSetoran`: menerima parameter `n` (jumlah nasabah), membaca berat setoran tiap nasabah dari input pengguna, dan mengembalikan array berisi data setoran (return tipe `double[]`).
-> b. `tampilSetoran`: menerima parameter berupa array setoran dan menampilkan berat setoran setiap nasabah.
-> c. `totalSetoran`: menerima parameter berupa array setoran, menghitung dan mengembalikan total berat setoran seluruh nasabah (return tipe `double`).
-> d. `hitungSaldo`: menerima parameter berat setoran (kg) dan harga per kg, mengembalikan saldo dalam rupiah (return tipe `double`). Gunakan harga Rp3.000 per kg dan tampilkan saldo setiap nasabah.
-> e. `nasabahTerbanyak`: menerima parameter berupa array setoran dan mengembalikan indeks nasabah dengan setoran terbesar (return tipe `int`).
-> f. `main`: membaca nilai N (jumlah nasabah) dari input pengguna, memanggil seluruh fungsi di atas dan menampilkan hasilnya.
-
-#### 3.2.1 Kode Program Java
 ```java
-package Jobsheet12;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 public class BankSampah27 {
-    static Scanner sc = new Scanner(System.in).useLocale(Locale.US);
+
+    static Scanner sc = new Scanner(System.in);
 
     static double[] inputSetoran(int n) {
         double[] setoran = new double[n];
-
         for (int i = 0; i < n; i++) {
-            System.out.print("Berat setoran nasabah ke-" + (i + 1) + " (kg): ");
+            System.out.print("Setoran nasabah ke-" + (i + 1) + " (kg): ");
             setoran[i] = sc.nextDouble();
         }
-
         return setoran;
     }
 
     static void tampilSetoran(double[] setoran) {
-        System.out.println("\n=== DATA SETORAN ===");
         for (int i = 0; i < setoran.length; i++) {
-            System.out.printf("Nasabah ke-%d : %.2f kg%n", (i + 1), setoran[i]);
+            System.out.printf("Nasabah ke-%d : %.2f kg%n", i + 1, setoran[i]);
         }
     }
 
     static double totalSetoran(double[] setoran) {
         double total = 0;
-
-        for (double berat : setoran) {
-            total += berat;
+        for (double s : setoran) {
+            total += s;
         }
-
         return total;
     }
 
@@ -1140,114 +1086,111 @@ public class BankSampah27 {
     }
 
     static int nasabahTerbanyak(double[] setoran) {
-        int idxTerbesar = 0;
-
+        int idxMax = 0;
         for (int i = 1; i < setoran.length; i++) {
-            if (setoran[i] > setoran[idxTerbesar]) {
-                idxTerbesar = i;
+            if (setoran[i] > setoran[idxMax]) {
+                idxMax = i;
             }
         }
-
-        return idxTerbesar;
+        return idxMax;
     }
 
     public static void main(String[] args) {
-        final double HARGA_PER_KG = 3000;
-
-        System.out.print("Masukkan jumlah nasabah: ");
+        System.out.print("Jumlah nasabah (N): ");
         int n = sc.nextInt();
 
         double[] setoran = inputSetoran(n);
+
+        System.out.println("\n--- Data Setoran ---");
         tampilSetoran(setoran);
 
-        System.out.printf("%nTotal setoran seluruh nasabah : %.2f kg%n", totalSetoran(setoran));
+        System.out.printf("%nTotal setoran: %.2f kg%n", totalSetoran(setoran));
 
-        System.out.println("\n=== SALDO NASABAH (Rp3.000 per kg) ===");
+        System.out.println("\n--- Saldo Nasabah (Rp3.000 per kg) ---");
         for (int i = 0; i < setoran.length; i++) {
-            System.out.printf("Nasabah ke-%d : Rp%.0f%n", (i + 1), hitungSaldo(setoran[i], HARGA_PER_KG));
+            System.out.printf("Nasabah ke-%d : Rp%.0f%n", i + 1, hitungSaldo(setoran[i], 3000));
         }
 
         int idx = nasabahTerbanyak(setoran);
-        System.out.printf("%nNasabah dengan setoran terbanyak : nasabah ke-%d (%.2f kg)%n", (idx + 1), setoran[idx]);
+        System.out.printf("%nSetoran terbanyak: nasabah ke-%d (indeks %d) = %.2f kg%n",
+                idx + 1, idx, setoran[idx]);
     }
 }
 ```
-#### 3.2.2 Hasil Running / Screenshot Output
-Contoh *output* untuk 3 nasabah dengan setoran 12,5 kg, 8 kg, dan 20 kg:
-```
-Masukkan jumlah nasabah: 3
-Berat setoran nasabah ke-1 (kg): 12.5
-Berat setoran nasabah ke-2 (kg): 8
-Berat setoran nasabah ke-3 (kg): 20
 
-=== DATA SETORAN ===
+Contoh output (N = 3, setoran 12,5 kg; 8 kg; 20,25 kg):
+
+```
+Jumlah nasabah (N): 3
+Setoran nasabah ke-1 (kg): 12.5
+Setoran nasabah ke-2 (kg): 8
+Setoran nasabah ke-3 (kg): 20.25
+
+--- Data Setoran ---
 Nasabah ke-1 : 12.50 kg
 Nasabah ke-2 : 8.00 kg
-Nasabah ke-3 : 20.00 kg
+Nasabah ke-3 : 20.25 kg
 
-Total setoran seluruh nasabah : 40.50 kg
+Total setoran: 40.75 kg
 
-=== SALDO NASABAH (Rp3.000 per kg) ===
+--- Saldo Nasabah (Rp3.000 per kg) ---
 Nasabah ke-1 : Rp37500
 Nasabah ke-2 : Rp24000
-Nasabah ke-3 : Rp60000
+Nasabah ke-3 : Rp60750
 
-Nasabah dengan setoran terbanyak : nasabah ke-3 (20.00 kg)
+Setoran terbanyak: nasabah ke-3 (indeks 2) = 20.25 kg
 ```
-![Tugas 2]()
+
+**Screenshot (Output Tugas 2):**
+
+![Output Tugas 2](img/t2-output.png)
+
+Pengecekan: total = 12,5 + 8 + 20,25 = 40,75 kg. Saldo nasabah ke-3 = 20,25 x 3.000 = Rp60.750. Setoran terbesar ada di indeks 2.
 
 ---
 
-### 3.3 Tugas 3: Rekap Laundry Pak Rudi
+### Tugas 3: Rekap Laundry Pak Rudi
 
-Class `RekapLaundry27` menyimpan berat cucian dalam array 2 dimensi `data` (baris = layanan, kolom = hari), serta array 1 dimensi untuk nama layanan, nama hari, dan harga per kg. Fungsi yang dibuat: `inputData`, `tampilTabel`, `totalPerLayanan`, `tampilLayananTertinggi`, `hariTersibuk`, dan `tampilPendapatan`.
+#### 3(a) `RekapLaundry27.java`
 
-**Soal:** Pak Rudi mengelola usaha laundry. Berikut adalah rekap berat cucian (kg) untuk 4 jenis layanan selama 6 hari:
+Data disimpan dengan array 2 dimensi `int[][] data` (baris = layanan, kolom = hari), serta array 1 dimensi `String[] layanan`, `int[] harga`, dan `String[] hari`. Semua fungsi memakai `data.length` dan `data[i].length`, tidak ada angka ukuran yang ditulis tetap, sehingga bisa dipakai ulang untuk 3(b).
 
-| Layanan | Harga/kg | Senin | Selasa | Rabu | Kamis | Jumat | Sabtu |
-|---|---|---|---|---|---|---|---|
-| Cuci Kering | Rp6.000 | 12 | 15 | 10 | 18 | 20 | 25 |
-| Cuci Setrika | Rp8.000 | 20 | 18 | 22 | 15 | 30 | 35 |
-| Setrika Saja | Rp5.000 | 8 | 5 | 10 | 7 | 6 | 12 |
-| Express | Rp12.000 | 3 | 6 | 2 | 5 | 8 | 10 |
+| Fungsi | Keterangan |
+|---|---|
+| `inputData` | Membaca berat cucian tiap layanan untuk tiap hari (satu baris per layanan) |
+| `tampilData` | Menampilkan seluruh data dalam bentuk tabel |
+| `totalPerLayanan(int[][] data, int idxLayanan)` | Mengembalikan total berat satu layanan |
+| `layananTertinggi` | Menampilkan nama dan total layanan terbanyak (memanggil `totalPerLayanan`) |
+| `hariTersibuk(int[][] data)` | Mengembalikan indeks hari dengan total terbesar |
+| `tampilPendapatan` | Menampilkan pendapatan tiap layanan dan total pendapatan (memanggil `totalPerLayanan`) |
 
-> a. Buatlah class `RekapLaundryNoAbsen` yang digunakan untuk menyimpan dan mengolah data di atas menggunakan array 2 dimensi, serta array 1 dimensi untuk nama layanan dan harga per kg. Di dalam class tersebut, buat dan gunakan fungsi untuk menginputkan data berat cucian setiap layanan untuk setiap hari, menampilkan seluruh data dalam bentuk tabel, `totalPerLayanan(int[][] data, int idxLayanan)` yang mengembalikan total berat cucian satu layanan selama 6 hari, menampilkan layanan dengan total berat cucian tertinggi (nama layanan dan totalnya), `hariTersibuk(int[][] data)` yang mengembalikan indeks hari dengan total berat cucian terbesar, serta menghitung dan menampilkan pendapatan setiap layanan dan total pendapatan selama 6 hari. Gunakan fungsi `main` untuk memanggil seluruh fungsi tersebut dan menampilkan hasilnya.
-> b. Modifikasi program pada 3 (a) sehingga jumlah layanan dan jumlah hari dibaca dari input pengguna. Untuk setiap layanan, nama layanan dan harga per kg juga dibaca dari input pengguna, sedangkan hari cukup ditampilkan sebagai Hari ke-1, Hari ke-2, dan seterusnya. Sesuaikan ukuran array dan proses perhitungan agar tetap berjalan dengan benar.
-
-#### 3.3.1 Kode Program Java (a)
 ```java
-package Jobsheet12;
-
 import java.util.Scanner;
 
 public class RekapLaundry27 {
+
     static Scanner sc = new Scanner(System.in);
 
-    static String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
-    static String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-    static int[] harga = {6000, 8000, 5000, 12000};
-
-    static void inputData(int[][] data) {
+    static void inputData(String[] layanan, String[] hari, int[][] data) {
         for (int i = 0; i < data.length; i++) {
-            System.out.println("Layanan " + layanan[i] + ":");
+            System.out.print("Berat " + layanan[i] + " (" + hari[0] + " s/d "
+                    + hari[hari.length - 1] + ", pisahkan spasi): ");
             for (int j = 0; j < data[i].length; j++) {
-                System.out.print("  Berat cucian hari " + hari[j] + " (kg): ");
                 data[i][j] = sc.nextInt();
             }
         }
     }
 
-    static void tampilTabel(int[][] data) {
-        System.out.printf("%-15s", "Layanan");
+    static void tampilData(String[] layanan, int[] harga, String[] hari, int[][] data) {
+        System.out.printf("%-14s%-10s", "Layanan", "Harga/kg");
         for (String h : hari) {
-            System.out.printf("%8s", h);
+            System.out.printf("%-10s", h);
         }
         System.out.println();
-
         for (int i = 0; i < data.length; i++) {
-            System.out.printf("%-15s", layanan[i]);
+            System.out.printf("%-14s%-10d", layanan[i], harga[i]);
             for (int j = 0; j < data[i].length; j++) {
-                System.out.printf("%8d", data[i][j]);
+                System.out.printf("%-10d", data[i][j]);
             }
             System.out.println();
         }
@@ -1255,308 +1198,212 @@ public class RekapLaundry27 {
 
     static int totalPerLayanan(int[][] data, int idxLayanan) {
         int total = 0;
-
         for (int j = 0; j < data[idxLayanan].length; j++) {
             total += data[idxLayanan][j];
         }
-
         return total;
     }
 
-    static void tampilLayananTertinggi(int[][] data) {
-        int idxTertinggi = 0;
-
+    static void layananTertinggi(String[] layanan, int[][] data) {
+        int idxMax = 0;
         for (int i = 1; i < data.length; i++) {
-            if (totalPerLayanan(data, i) > totalPerLayanan(data, idxTertinggi)) {
-                idxTertinggi = i;
+            if (totalPerLayanan(data, i) > totalPerLayanan(data, idxMax)) {
+                idxMax = i;
             }
         }
-
-        System.out.println("Layanan dengan total cucian tertinggi: " + layanan[idxTertinggi]
-                + " (" + totalPerLayanan(data, idxTertinggi) + " kg)");
+        System.out.println("Layanan dengan cucian terbanyak: " + layanan[idxMax]
+                + " (" + totalPerLayanan(data, idxMax) + " kg)");
     }
 
     static int hariTersibuk(int[][] data) {
-        int idxTersibuk = 0;
-        int totalTerbesar = -1;
-
+        int idxMax = 0;
+        int totalMax = 0;
         for (int j = 0; j < data[0].length; j++) {
-            int totalHari = 0;
-
+            int total = 0;
             for (int i = 0; i < data.length; i++) {
-                totalHari += data[i][j];
+                total += data[i][j];
             }
-
-            if (totalHari > totalTerbesar) {
-                totalTerbesar = totalHari;
-                idxTersibuk = j;
+            if (total > totalMax) {
+                totalMax = total;
+                idxMax = j;
             }
         }
-
-        return idxTersibuk;
+        return idxMax;
     }
 
-    static void tampilPendapatan(int[][] data) {
-        int totalPendapatan = 0;
-
-        System.out.println("Pendapatan setiap layanan:");
+    static void tampilPendapatan(String[] layanan, int[] harga, int[][] data) {
+        long totalSemua = 0;
         for (int i = 0; i < data.length; i++) {
-            int pendapatan = totalPerLayanan(data, i) * harga[i];
-            totalPendapatan += pendapatan;
-            System.out.printf("%-15s: %3d kg x Rp%d = Rp%d%n", layanan[i], totalPerLayanan(data, i), harga[i], pendapatan);
+            long pendapatan = (long) totalPerLayanan(data, i) * harga[i];
+            System.out.println(layanan[i] + " : " + "Rp" + pendapatan);
+            totalSemua += pendapatan;
         }
-        System.out.println("Total pendapatan selama " + data[0].length + " hari: Rp" + totalPendapatan);
+        System.out.println("Total pendapatan : " + "Rp" + totalSemua);
     }
 
     public static void main(String[] args) {
+        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
+        int[] harga = {6000, 8000, 5000, 12000};
+        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
         int[][] data = new int[layanan.length][hari.length];
 
-        inputData(data);
+        inputData(layanan, hari, data);
 
-        System.out.println("\n=== REKAP BERAT CUCIAN (kg) ===");
-        tampilTabel(data);
+        System.out.println("\n--- Data Cucian (kg) ---");
+        tampilData(layanan, harga, hari, data);
+
+        System.out.println("\n--- Total per Layanan ---");
+        for (int i = 0; i < layanan.length; i++) {
+            System.out.println(layanan[i] + " : " + totalPerLayanan(data, i) + " kg");
+        }
 
         System.out.println();
-        tampilLayananTertinggi(data);
+        layananTertinggi(layanan, data);
 
         int idxHari = hariTersibuk(data);
-        int totalHari = 0;
-        for (int i = 0; i < data.length; i++) {
-            totalHari += data[i][idxHari];
-        }
-        System.out.println("Hari tersibuk: " + hari[idxHari] + " (" + totalHari + " kg)");
+        System.out.println("Hari tersibuk: " + hari[idxHari]);
 
-        System.out.println();
-        tampilPendapatan(data);
+        System.out.println("\n--- Pendapatan ---");
+        tampilPendapatan(layanan, harga, data);
     }
 }
 ```
-#### 3.3.2 Hasil Running / Screenshot Output (a)
-Contoh *output* dengan memasukkan data pada tabel soal (24 angka):
+
+Contoh output (data sesuai tabel pada soal):
+
 ```
-Layanan Cuci Kering:
-  Berat cucian hari Senin (kg): 12
-  Berat cucian hari Selasa (kg): 15
-  Berat cucian hari Rabu (kg): 10
-  Berat cucian hari Kamis (kg): 18
-  Berat cucian hari Jumat (kg): 20
-  Berat cucian hari Sabtu (kg): 25
-Layanan Cuci Setrika:
-  Berat cucian hari Senin (kg): 20
-  Berat cucian hari Selasa (kg): 18
-  Berat cucian hari Rabu (kg): 22
-  Berat cucian hari Kamis (kg): 15
-  Berat cucian hari Jumat (kg): 30
-  Berat cucian hari Sabtu (kg): 35
-Layanan Setrika Saja:
-  Berat cucian hari Senin (kg): 8
-  Berat cucian hari Selasa (kg): 5
-  Berat cucian hari Rabu (kg): 10
-  Berat cucian hari Kamis (kg): 7
-  Berat cucian hari Jumat (kg): 6
-  Berat cucian hari Sabtu (kg): 12
-Layanan Express:
-  Berat cucian hari Senin (kg): 3
-  Berat cucian hari Selasa (kg): 6
-  Berat cucian hari Rabu (kg): 2
-  Berat cucian hari Kamis (kg): 5
-  Berat cucian hari Jumat (kg): 8
-  Berat cucian hari Sabtu (kg): 10
+Berat Cuci Kering (Senin s/d Sabtu, pisahkan spasi): 12 15 10 18 20 25
+Berat Cuci Setrika (Senin s/d Sabtu, pisahkan spasi): 20 18 22 15 30 35
+Berat Setrika Saja (Senin s/d Sabtu, pisahkan spasi): 8 5 10 7 6 12
+Berat Express (Senin s/d Sabtu, pisahkan spasi): 3 6 2 5 8 10
 
-=== REKAP BERAT CUCIAN (kg) ===
-Layanan           Senin  Selasa    Rabu   Kamis   Jumat   Sabtu
-Cuci Kering          12      15      10      18      20      25
-Cuci Setrika         20      18      22      15      30      35
-Setrika Saja          8       5      10       7       6      12
-Express               3       6       2       5       8      10
+--- Data Cucian (kg) ---
+Layanan       Harga/kg  Senin     Selasa    Rabu      Kamis     Jumat     Sabtu     
+Cuci Kering   6000      12        15        10        18        20        25        
+Cuci Setrika  8000      20        18        22        15        30        35        
+Setrika Saja  5000      8         5         10        7         6         12        
+Express       12000     3         6         2         5         8         10        
 
-Layanan dengan total cucian tertinggi: Cuci Setrika (140 kg)
-Hari tersibuk: Sabtu (82 kg)
+--- Total per Layanan ---
+Cuci Kering : 100 kg
+Cuci Setrika : 140 kg
+Setrika Saja : 48 kg
+Express : 34 kg
 
-Pendapatan setiap layanan:
-Cuci Kering    : 100 kg x Rp6000 = Rp600000
-Cuci Setrika   : 140 kg x Rp8000 = Rp1120000
-Setrika Saja   :  48 kg x Rp5000 = Rp240000
-Express        :  34 kg x Rp12000 = Rp408000
-Total pendapatan selama 6 hari: Rp2368000
+Layanan dengan cucian terbanyak: Cuci Setrika (140 kg)
+Hari tersibuk: Sabtu
+
+--- Pendapatan ---
+Cuci Kering : Rp600000
+Cuci Setrika : Rp1120000
+Setrika Saja : Rp240000
+Express : Rp408000
+Total pendapatan : Rp2368000
 ```
-![Tugas 3a]()
 
-Hasil sesuai perhitungan manual: total Cuci Setrika 20+18+22+15+30+35 = 140 kg (tertinggi), hari Sabtu 25+35+12+10 = 82 kg (tersibuk), dan total pendapatan 600.000 + 1.120.000 + 240.000 + 408.000 = Rp2.368.000.
+**Screenshot (Output Tugas 3a):**
 
-#### 3.3.3 Kode Program Java (b)
-Pada modifikasi ini jumlah layanan, jumlah hari, nama layanan, dan harga per kg dibaca dari input pengguna. Ukuran array dibuat setelah jumlahnya diketahui, semua perulangan memakai `length`, dan hari ditampilkan sebagai "Hari ke-1", "Hari ke-2", dan seterusnya. Versi ini menggantikan versi (a).
+![Output Tugas 3a](img/t3a-output.png)
+
+Pengecekan: total Cuci Setrika = 20+18+22+15+30+35 = 140 kg (tertinggi). Total hari Sabtu = 25+35+12+10 = 82 kg (tersibuk). Pendapatan Cuci Setrika = 140 x 8.000 = Rp1120000.
+
+#### 3(b) Jumlah layanan dan hari dari input pengguna
+
+Fungsi-fungsi tidak perlu diubah karena sudah memakai `data.length` dan `data[i].length`. Yang berubah hanya `main`: jumlah layanan dan jumlah hari dibaca lebih dulu, lalu array dibuat dengan ukuran tersebut (`new String[nLayanan]`, `new int[nLayanan]`, `new int[nLayanan][nHari]`). Nama hari dibuat otomatis menjadi `Hari ke-1`, `Hari ke-2`, dan seterusnya.
+
+Bagian yang berubah (fungsi lain sama dengan 3(a)):
+
 ```java
-package Jobsheet12;
+    public static void main(String[] args) {
+        System.out.print("Jumlah layanan : ");
+        int nLayanan = sc.nextInt();
+        System.out.print("Jumlah hari    : ");
+        int nHari = sc.nextInt();
+        sc.nextLine();                         // buang sisa baris
 
-import java.util.Scanner;
-
-public class RekapLaundry27 {
-    static Scanner sc = new Scanner(System.in);
-
-    static void inputLayanan(String[] layanan, int[] harga) {
-        for (int i = 0; i < layanan.length; i++) {
-            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+        String[] layanan = new String[nLayanan];
+        int[] harga = new int[nLayanan];
+        for (int i = 0; i < nLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + " : ");
             layanan[i] = sc.nextLine();
-            System.out.print("Harga per kg " + layanan[i] + ": ");
+            System.out.print("Harga per kg " + layanan[i] + " : ");
             harga[i] = sc.nextInt();
             sc.nextLine();
         }
-    }
 
-    static void inputData(int[][] data, String[] layanan) {
-        for (int i = 0; i < data.length; i++) {
-            System.out.println("Layanan " + layanan[i] + ":");
-            for (int j = 0; j < data[i].length; j++) {
-                System.out.print("  Berat cucian Hari ke-" + (j + 1) + " (kg): ");
-                data[i][j] = sc.nextInt();
-            }
+        String[] hari = new String[nHari];
+        for (int j = 0; j < nHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
         }
-    }
 
-    static void tampilTabel(int[][] data, String[] layanan) {
-        System.out.printf("%-15s", "Layanan");
-        for (int j = 0; j < data[0].length; j++) {
-            System.out.printf("%11s", "Hari ke-" + (j + 1));
-        }
+        int[][] data = new int[nLayanan][nHari];
         System.out.println();
+        inputData(layanan, hari, data);
 
-        for (int i = 0; i < data.length; i++) {
-            System.out.printf("%-15s", layanan[i]);
-            for (int j = 0; j < data[i].length; j++) {
-                System.out.printf("%11d", data[i][j]);
-            }
-            System.out.println();
+        System.out.println("\n--- Data Cucian (kg) ---");
+        tampilData(layanan, harga, hari, data);
+
+        System.out.println("\n--- Total per Layanan ---");
+        for (int i = 0; i < layanan.length; i++) {
+            System.out.println(layanan[i] + " : " + totalPerLayanan(data, i) + " kg");
         }
-    }
-
-    static int totalPerLayanan(int[][] data, int idxLayanan) {
-        int total = 0;
-
-        for (int j = 0; j < data[idxLayanan].length; j++) {
-            total += data[idxLayanan][j];
-        }
-
-        return total;
-    }
-
-    static void tampilLayananTertinggi(int[][] data, String[] layanan) {
-        int idxTertinggi = 0;
-
-        for (int i = 1; i < data.length; i++) {
-            if (totalPerLayanan(data, i) > totalPerLayanan(data, idxTertinggi)) {
-                idxTertinggi = i;
-            }
-        }
-
-        System.out.println("Layanan dengan total cucian tertinggi: " + layanan[idxTertinggi]
-                + " (" + totalPerLayanan(data, idxTertinggi) + " kg)");
-    }
-
-    static int hariTersibuk(int[][] data) {
-        int idxTersibuk = 0;
-        int totalTerbesar = -1;
-
-        for (int j = 0; j < data[0].length; j++) {
-            int totalHari = 0;
-
-            for (int i = 0; i < data.length; i++) {
-                totalHari += data[i][j];
-            }
-
-            if (totalHari > totalTerbesar) {
-                totalTerbesar = totalHari;
-                idxTersibuk = j;
-            }
-        }
-
-        return idxTersibuk;
-    }
-
-    static void tampilPendapatan(int[][] data, String[] layanan, int[] harga) {
-        int totalPendapatan = 0;
-
-        System.out.println("Pendapatan setiap layanan:");
-        for (int i = 0; i < data.length; i++) {
-            int pendapatan = totalPerLayanan(data, i) * harga[i];
-            totalPendapatan += pendapatan;
-            System.out.printf("%-15s: %3d kg x Rp%d = Rp%d%n", layanan[i], totalPerLayanan(data, i), harga[i], pendapatan);
-        }
-        System.out.println("Total pendapatan selama " + data[0].length + " hari: Rp" + totalPendapatan);
-    }
-
-    public static void main(String[] args) {
-        System.out.print("Masukkan jumlah layanan: ");
-        int jumlahLayanan = sc.nextInt();
-        System.out.print("Masukkan jumlah hari: ");
-        int jumlahHari = sc.nextInt();
-        sc.nextLine();
-
-        String[] layanan = new String[jumlahLayanan];
-        int[] harga = new int[jumlahLayanan];
-        int[][] data = new int[jumlahLayanan][jumlahHari];
-
-        inputLayanan(layanan, harga);
-        inputData(data, layanan);
-
-        System.out.println("\n=== REKAP BERAT CUCIAN (kg) ===");
-        tampilTabel(data, layanan);
 
         System.out.println();
-        tampilLayananTertinggi(data, layanan);
+        layananTertinggi(layanan, data);
 
         int idxHari = hariTersibuk(data);
-        int totalHari = 0;
-        for (int i = 0; i < data.length; i++) {
-            totalHari += data[i][idxHari];
-        }
-        System.out.println("Hari tersibuk: Hari ke-" + (idxHari + 1) + " (" + totalHari + " kg)");
+        System.out.println("Hari tersibuk: " + hari[idxHari]);
 
-        System.out.println();
-        tampilPendapatan(data, layanan, harga);
+        System.out.println("\n--- Pendapatan ---");
+        tampilPendapatan(layanan, harga, data);
     }
 }
 ```
-#### 3.3.4 Hasil Running / Screenshot Output (b)
-Contoh *output* dengan 2 layanan dan 3 hari:
+
+Contoh output (2 layanan, 3 hari):
+
 ```
-Masukkan jumlah layanan: 2
-Masukkan jumlah hari: 3
-Nama layanan ke-1: Cuci Kering
-Harga per kg Cuci Kering: 6000
-Nama layanan ke-2: Express
-Harga per kg Express: 12000
-Layanan Cuci Kering:
-  Berat cucian Hari ke-1 (kg): 12
-  Berat cucian Hari ke-2 (kg): 15
-  Berat cucian Hari ke-3 (kg): 10
-Layanan Express:
-  Berat cucian Hari ke-1 (kg): 3
-  Berat cucian Hari ke-2 (kg): 6
-  Berat cucian Hari ke-3 (kg): 2
+Jumlah layanan : 2
+Jumlah hari    : 3
+Nama layanan ke-1 : Cuci Kering
+Harga per kg Cuci Kering : 6000
+Nama layanan ke-2 : Express
+Harga per kg Express : 12000
 
-=== REKAP BERAT CUCIAN (kg) ===
-Layanan          Hari ke-1  Hari ke-2  Hari ke-3
-Cuci Kering             12         15         10
-Express                  3          6          2
+Berat Cuci Kering (Hari ke-1 s/d Hari ke-3, pisahkan spasi): 10 20 30
+Berat Express (Hari ke-1 s/d Hari ke-3, pisahkan spasi): 5 5 5
 
-Layanan dengan total cucian tertinggi: Cuci Kering (37 kg)
-Hari tersibuk: Hari ke-2 (21 kg)
+--- Data Cucian (kg) ---
+Layanan       Harga/kg  Hari ke-1 Hari ke-2 Hari ke-3 
+Cuci Kering   6000      10        20        30        
+Express       12000     5         5         5         
 
-Pendapatan setiap layanan:
-Cuci Kering    :  37 kg x Rp6000 = Rp222000
-Express        :  11 kg x Rp12000 = Rp132000
-Total pendapatan selama 3 hari: Rp354000
+--- Total per Layanan ---
+Cuci Kering : 60 kg
+Express : 15 kg
+
+Layanan dengan cucian terbanyak: Cuci Kering (60 kg)
+Hari tersibuk: Hari ke-3
+
+--- Pendapatan ---
+Cuci Kering : Rp360000
+Express : Rp180000
+Total pendapatan : Rp540000
 ```
-![Tugas 3b]()
+
+**Screenshot (Output Tugas 3b):**
+
+![Output Tugas 3b](img/t3b-output.png)
+
+Pengecekan: Cuci Kering = 10+20+30 = 60 kg x 6.000 = Rp360000. Express = 5+5+5 = 15 kg x 12.000 = Rp180000. Hari ke-3 paling sibuk (30 + 5 = 35 kg).
 
 ---
 
-## 4. KESIMPULAN
-* Fungsi adalah blok kode bernama yang dapat dipanggil berulang kali sehingga program lebih ringkas, terstruktur, dan mudah diperbaiki karena logika cukup ditulis di satu tempat.
-* Fungsi yang dipanggil dari `main` (fungsi static) harus dideklarasikan `static`. Urutan penulisan fungsi di dalam *class* tidak memengaruhi urutan eksekusi, karena eksekusi dimulai dari `main` dan mengikuti pemanggilan.
-* Parameter adalah variabel pada deklarasi fungsi, sedangkan argumen adalah nilai yang dikirim saat pemanggilan. Argumen harus sesuai dengan parameter dalam hal jumlah, urutan, dan tipe data. Java memakai *pass by value* sehingga perubahan pada parameter tidak memengaruhi variabel asalnya.
-* Fungsi yang bertipe selain `void` wajib memakai `return` untuk mengembalikan nilai, dan pemanggil dapat menyimpan nilai tersebut ke variabel untuk dipakai lebih lanjut.
-* Parameter *varargs* (`tipe...`) memungkinkan fungsi menerima nol sampai banyak argumen dan diperlakukan sebagai array. Parameter ini harus berada di posisi terakhir dan hanya boleh satu per fungsi.
-* Fungsi dapat memanggil fungsi lain (misalnya `hitungVolume` memanggil `hitungLuas`) sehingga rumus dapat dipakai ulang. Compiler hanya memeriksa jumlah dan tipe argumen, bukan makna, sehingga urutan argumen yang tertukar pada tipe sama tidak terdeteksi.
-* Array dan array 2 dimensi dapat dikirim sebagai parameter dan dikembalikan dari fungsi (misalnya `double[]` pada bank sampah dan `int[][]` pada rekap laundry).
+## Kesimpulan
+
+1. Fungsi `static` adalah blok kode bernama yang dapat dipanggil dari `main` dan dipakai berulang kali, sehingga kode lebih ringkas, rapi, dan mudah dirawat.
+2. Fungsi `void` hanya menjalankan aksi, sedangkan fungsi dengan tipe kembalian (`int`, dll.) wajib memiliki `return` dan hasilnya dapat dipakai pemanggil.
+3. Parameter adalah variabel pada deklarasi fungsi, argumen adalah nilai yang dikirim saat pemanggilan. Jumlah, tipe, dan urutan argumen harus sesuai dengan parameter. Java memakai *pass by value*, sehingga perubahan parameter tidak memengaruhi variabel asal di `main`.
+4. Varargs (`tipe...`) memungkinkan jumlah argumen yang fleksibel (0 sampai banyak), diperlakukan sebagai array, harus berada di posisi terakhir parameter, dan hanya boleh satu per fungsi.
+5. Fungsi dapat memanggil fungsi lain (contoh `hitungVolume` memanggil `hitungLuas`). Compiler hanya memeriksa tipe argumen, sehingga kesalahan urutan argumen bertipe sama menjadi kesalahan logika yang harus diperhatikan sendiri.
+6. Array dapat dikirim ke fungsi sebagai parameter dan dikembalikan sebagai nilai `return` (contoh `double[] inputSetoran(int n)`). Fungsi yang memakai `array.length` tidak bergantung pada ukuran tertentu, sehingga dapat dipakai ulang untuk data berukuran berbeda.
