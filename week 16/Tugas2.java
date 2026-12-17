@@ -27,5 +27,7 @@ public class Tugas2 {
 
         System.out.println();
         System.out.printf("Harga akhir: Rp%.2f%n", hargaAkhir);
+
+        sc.close();
     }
 }

@@ -54,5 +54,7 @@ public class Tugas1 {
         System.out.println("Iteratif:");
         cetakDeretIteratif(n);
         System.out.println(" = " + jumlahGanjilIteratif(n));
+
+        sc.close();
     }
 }
